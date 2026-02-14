@@ -48,18 +48,7 @@
       "favicon": "./assets/favicon.png",
       "bundler": "metro"
     },
-    "plugins": [
-      [
-        "expo-location",
-        {
-          "locationAlwaysAndWhenInUsePermission": "Permitir a Tanguito usar tu ubicación"
-        }
-      ],
-      [
-        "expo-image-picker",
-        {}
-      ]
-    ],
+    "plugins": [],
     "extra": {
       "supabaseUrl": "https://vaqekzmmxftyedvpxlhw.supabase.co",
       "supabaseAnonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZhcWVrem1teGZ0eWVkdnB4bGh3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA3Mzg4NTcsImV4cCI6MjA4NjMxNDg1N30.ZiIBYeX5nTCzHB0cH4Tn58RB0NRNP2OFze8Y4sYfQnk",
