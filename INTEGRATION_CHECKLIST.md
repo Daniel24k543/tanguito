@@ -11,21 +11,21 @@ Tiempo estimado: **30-45 minutos**
 
 ```typescript
 // Imports existentes...
-import { useAuthStore } from '../store/authStore';
+import { useAuthStore } from "../store/authStore";
 
 // NEW IMPORTS - Chat & Terms
-import ChatScreen from '../screens/ChatScreen';
-import StreaksScreen from '../screens/StreaksScreen';
-import TermsScreen from '../screens/TermsScreen';
+import ChatScreen from "../screens/ChatScreen";
+import StreaksScreen from "../screens/StreaksScreen";
+import TermsScreen from "../screens/TermsScreen";
 
 // NEW IMPORTS - Admin Screens
-import AdminPanelScreen from '../screens/AdminPanelScreen';
-import AdminStreaksConfigScreen from '../screens/AdminStreaksConfigScreen';
-import AdminTermsScreen from '../screens/AdminTermsScreen';
-import AdminUsersScreen from '../screens/AdminUsersScreen';
-import AdminModerationScreen from '../screens/AdminModerationScreen';
-import AdminAnalyticsScreen from '../screens/AdminAnalyticsScreen';
-import AdminSorteosScreen from '../screens/AdminSorteosScreen';
+import AdminPanelScreen from "../screens/AdminPanelScreen";
+import AdminStreaksConfigScreen from "../screens/AdminStreaksConfigScreen";
+import AdminTermsScreen from "../screens/AdminTermsScreen";
+import AdminUsersScreen from "../screens/AdminUsersScreen";
+import AdminModerationScreen from "../screens/AdminModerationScreen";
+import AdminAnalyticsScreen from "../screens/AdminAnalyticsScreen";
+import AdminSorteosScreen from "../screens/AdminSorteosScreen";
 ```
 
 ✅ **GUARDAR** (Ctrl+S)
@@ -177,11 +177,11 @@ export interface User {
   verified?: boolean;
 
   // NEW FIELDS
-  role?: 'user' | 'admin' | 'moderator';        // Para acceso admin
-  coins?: number;                                // Para racha y sorteos
-  currentStreak?: number;                        // Racha actual
-  acceptedTermsVersion?: string;                 // Versión de términos aceptada
-  lastStreakUpdate?: string;                     // YYYY-MM-DD
+  role?: "user" | "admin" | "moderator"; // Para acceso admin
+  coins?: number; // Para racha y sorteos
+  currentStreak?: number; // Racha actual
+  acceptedTermsVersion?: string; // Versión de términos aceptada
+  lastStreakUpdate?: string; // YYYY-MM-DD
 
   createdAt?: string;
   updatedAt?: string;
@@ -199,14 +199,14 @@ export interface User {
 ```typescript
 // Encuentra donde se crea un match y agrega:
 
-import { recordStreakAction } from '../services/streakService';
+import { recordStreakAction } from "../services/streakService";
 
 // Después de createMatch exitoso:
 const match = await createMatch(userId1, userId2);
 if (match.id) {
   // Trigger racha para ambos usuarios
-  await recordStreakAction(userId1, 'match');
-  await recordStreakAction(userId2, 'match');
+  await recordStreakAction(userId1, "match");
+  await recordStreakAction(userId2, "match");
 }
 ```
 
@@ -216,7 +216,7 @@ Ya está en ChatScreen.tsx - busca la línea:
 
 ```typescript
 // ya existe en handleSendMessage():
-await recordStreakAction(currentUserId, 'message');
+await recordStreakAction(currentUserId, "message");
 ```
 
 ✅ Confirmado
@@ -225,10 +225,10 @@ await recordStreakAction(currentUserId, 'message');
 
 ```typescript
 // Cuando usuario ve un perfil:
-import { recordStreakAction } from '../services/streakService';
+import { recordStreakAction } from "../services/streakService";
 
 useEffect(() => {
-  recordStreakAction(currentUserId, 'interact');
+  recordStreakAction(currentUserId, "interact");
 }, [route.params?.userId]);
 ```
 
@@ -464,6 +464,7 @@ Ve a: **Firebase Console > Realtime Database > Data**
 ## ✅ PASO 9: Build & Deploy
 
 ### iOS
+
 ```bash
 cd /tu/proyecto
 eas build --platform ios
@@ -471,12 +472,14 @@ eas submit --platform ios
 ```
 
 ### Android
+
 ```bash
 eas build --platform android
 eas submit --platform android
 ```
 
 ### Web (opcional)
+
 ```bash
 npm run build
 npm run start
@@ -506,33 +509,38 @@ npm run start
 
 ## ⏱️ TIMELINE
 
-| Paso | Tiempo |
-|------|--------|
-| 1-3: AppNavigator + Types | 10-15 min |
-| 4-7: Firebase Setup | 10-15 min |
-| 8: Testing | 10-15 min |
-| 9: Build & Deploy | 30-60 min |
-| **TOTAL** | **60-105 min** |
+| Paso                      | Tiempo         |
+| ------------------------- | -------------- |
+| 1-3: AppNavigator + Types | 10-15 min      |
+| 4-7: Firebase Setup       | 10-15 min      |
+| 8: Testing                | 10-15 min      |
+| 9: Build & Deploy         | 30-60 min      |
+| **TOTAL**                 | **60-105 min** |
 
 ---
 
 ## 🚨 TROUBLESHOOTING
 
 ### Error: "Screen not found"
+
 → Verifica imports en AppNavigator, asegúrate de que la ruta es correcta
 
 ### Error: "Cannot read property 'role' of undefined"
+
 → Verifica que user?.role está siendo usado con optional chaining (?.)
 
 ### Streaks no se actualizan
+
 → Revisa que `recordStreakAction()` esté siendo llamado
 → Verifica Firebase listener en StreaksScreen
 
 ### Chat no muestra mensajes
+
 → Revisa que users estén en participants[]
 → Verifica `subscribeToChatMessages()` en ChatScreen
 
 ### Admin panel no aparece
+
 → Verifica que user.role = 'admin' en Firebase
 → Recarga la app después de cambiar role
 
@@ -543,6 +551,7 @@ npm run start
 Una vez termines todos los pasos:
 
 ✨ **Tu app tiene:**
+
 - ✅ Chat real-time
 - ✅ Sistema de racha (streaks)
 - ✅ Admin panel completo

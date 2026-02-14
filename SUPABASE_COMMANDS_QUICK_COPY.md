@@ -11,6 +11,7 @@ npm install -g @supabase/supabase-cli
 ```
 
 **Verificar:**
+
 ```powershell
 supabase --version
 ```
@@ -29,6 +30,7 @@ Se abrirá un navegador. Login con tu cuenta de Supabase.
 Copia el token que aparece y pégalo en PowerShell.
 
 **Verificar:**
+
 ```powershell
 supabase projects list
 ```
@@ -40,6 +42,7 @@ Deberías ver tus proyectos ✅
 ## 3️⃣ LINKAR TU PROYECTO
 
 **Primero, obtén tu PROJECT_REF:**
+
 1. Ir a: https://supabase.co/dashboard
 2. Selecciona tu proyecto
 3. Settings → General → URL
@@ -52,6 +55,7 @@ supabase link --project-ref tu_project_ref_aqui
 ```
 
 **Verificar:**
+
 ```powershell
 supabase status
 ```
@@ -67,15 +71,18 @@ supabase secrets set MP_ACCESS_TOKEN=bdb6df2754ccb3d9f83e489cb14b076368b0d676148
 ```
 
 **Verificar:**
+
 ```powershell
 supabase secrets list
 ```
 
 Deberías ver:
+
 ```
 NAME                 VALUE
 MP_ACCESS_TOKEN      bdb6df2...
 ```
+
 ✅
 
 ---
@@ -87,11 +94,13 @@ supabase functions deploy mercadopago-webhook --no-verify-jwt
 ```
 
 **Éxito esperado:**
+
 ```
 ✅ Function deployed successfully
 📍 Reference ID: xxxx
    URL: https://tu_proyecto.supabase.co/functions/v1/mercadopago-webhook
 ```
+
 ✅
 
 ---
@@ -103,6 +112,7 @@ supabase functions list
 ```
 
 Deberías ver:
+
 ```
 - mercadopago-webhook (deployed)
 ```
@@ -112,11 +122,13 @@ Deberías ver:
 ## 📲 COPIAR URL DE LA FUNCIÓN
 
 La URL que sale del deploy (#5):
+
 ```
 https://tu_proyecto.supabase.co/functions/v1/mercadopago-webhook
 ```
 
 **Agregar a Mercado Pago:**
+
 1. Dashboard MP → Settings → Webhooks
 2. Click en "Agregar Webhook"
 3. URL: `https://tu_proyecto.supabase.co/functions/v1/mercadopago-webhook`
@@ -151,6 +163,7 @@ Invoke-WebRequest -Uri "YOUR_FUNCTION_URL" -Method POST -Headers $headers -Body 
 ## 🔧 TROUBLESHOOTING RÁPIDO
 
 ### Error: "Command not found"
+
 ```powershell
 # Instalar de nuevo
 npm install -g @supabase/supabase-cli
@@ -159,12 +172,14 @@ npm install -g @supabase/supabase-cli
 ```
 
 ### Error: "Not authenticated"
+
 ```powershell
 supabase logout
 supabase login
 ```
 
 ### Error: "Project not found"
+
 ```powershell
 # Ver tus proyectos
 supabase projects list
@@ -174,6 +189,7 @@ supabase link --project-ref abc123xyz
 ```
 
 ### Error al hacer deploy
+
 ```powershell
 # Verificar estructura
 dir supabase/functions/mercadopago-webhook/

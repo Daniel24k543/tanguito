@@ -81,12 +81,14 @@ expo start --web
 ## 📲 PASO 3: Probar la app
 
 ### Cuenta de prueba:
+
 ```
 Email: test@tanguito.app
 Contraseña: Test123456
 ```
 
 ### Primera vez:
+
 1. Login con datos de arriba
 2. Verificación DNI → Usar cualquier número (ej: 12345678)
 3. Sube dos fotos (cualquiera)
@@ -94,6 +96,7 @@ Contraseña: Test123456
 5. ¡Ya puedes usar todas las funciones!
 
 ### Lo que puedes probar:
+
 - ❤️ Matches (desliza tarjetas)
 - 🎁 Sorteos (participa y gira rueda)
 - 👥 Comunidades (crea o únete a grupos)
@@ -184,12 +187,14 @@ copy ".env.example" ".env"
 ## 🐛 Si algo sale mal
 
 ### "expo: command not found"
+
 ```powershell
 npm install -g expo-cli
 expo --version  # Verificar
 ```
 
 ### "Module not found"
+
 ```powershell
 rmdir node_modules /s /q
 npm install
@@ -197,11 +202,13 @@ expo prebuild --clean
 ```
 
 ### "Puerto en uso"
+
 ```powershell
 expo start --port 19001
 ```
 
 ### "Android emulator no funciona"
+
 ```powershell
 # Asegúrate que Android Studio esté abierto
 # Y que has creado un AVD (emulador)
@@ -209,6 +216,7 @@ expo start --android
 ```
 
 ### "Firebase no se conecta"
+
 ```powershell
 # Verificar que tienes internet
 # Resetear app:
@@ -252,9 +260,10 @@ Tanguito/
 
 ## 🎉 ¡LISTO!
 
-Si todo funcionó, ¡tu app está corriendo! 
+Si todo funcionó, ¡tu app está corriendo!
 
 ### Próximos pasos:
+
 1. Explora todas las pantallas
 2. Prueba crear un grupo
 3. Participa en un sorteo

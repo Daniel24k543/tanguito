@@ -2,193 +2,205 @@ import React, { useState } from 'react';
 import {
   View,
   Text,
-  StyleSheet,
-  TouchableOpacity,
   TextInput,
-  ScrollView,
+  TouchableOpacity,
+  StyleSheet,
+  Alert,
   ActivityIndicator,
+  SafeAreaView,
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-import { authService } from '../services/authService';
-import { useAuthStore } from '../store/authStore';
+import { useAuth } from '../context/AuthContext';
 
-export const LoginScreen = ({ navigation }: any) => {
-  const { setUser, setLoading, isLoading } = useAuthStore();
+export default function LoginScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
-  const [loading, setLoadingLocal] = useState(false);
+  const [isLogin, setIsLogin] = useState(true);
+  const [loading, setLoading] = useState(false);
+  const { signIn, signUp } = useAuth();
 
-  const handleLogin = async () => {
-    if (!email || !password) {
-      setError('Por favor completa todos los campos');
+  const handleAuth = async () => {
+    if (!email.trim() || !password.trim()) {
+      Alert.alert('Error', 'Por favor completa email y contraseña');
       return;
     }
 
-    setLoadingLocal(true);
-    setError('');
+    if (password.length < 6) {
+      Alert.alert('Error', 'La contraseña debe tener al menos 6 caracteres');
+      return;
+    }
 
+    setLoading(true);
     try {
-      const user = await authService.login(email, password);
-      if (!user) {
-        setError('Email o contraseña incorrectos');
-        return;
+      if (isLogin) {
+        // LOGIN
+        const success = await signIn(email.trim(), password);
+        if (!success) {
+          Alert.alert('Error', 'Email o contraseña incorrectos');
+        }
+      } else {
+        // SIGNUP
+        const success = await signUp(email.trim(), password);
+        if (success) {
+          Alert.alert('Éxito', 'Cuenta creada. Iniciando sesión...');
+        } else {
+          Alert.alert('Error', 'No se pudo crear la cuenta. ¿Ya existe el email?');
+        }
       }
-      setUser(user);
-    } catch (err: any) {
-      setError(err.message || 'Error en el login');
+    } catch (error) {
+      Alert.alert('Error', 'Hubo un problema. Intenta de nuevo.');
+      console.error(error);
     } finally {
-      setLoadingLocal(false);
+      setLoading(false);
     }
   };
 
   return (
-    <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      style={styles.container}
-    >
-      <ScrollView style={styles.scrollView}>
+    <SafeAreaView style={styles.container}>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        style={styles.inner}
+      >
+        {/* HEADER */}
         <View style={styles.header}>
-          <Text style={styles.logo}>❤️ Tanguito</Text>
-          <Text style={styles.subtitle}>La app de citas con sorteos</Text>
+          <Text style={styles.title}>🎯 Tanguito</Text>
+          <Text style={styles.subtitle}>
+            {isLogin ? 'Inicia Sesión' : 'Crea tu Cuenta'}
+          </Text>
         </View>
 
+        {/* FORM */}
         <View style={styles.form}>
-          <View style={styles.formGroup}>
-            <Text style={styles.label}>Email</Text>
-            <TextInput
-              style={styles.input}
-              placeholder="tu@email.com"
-              value={email}
-              onChangeText={setEmail}
-              keyboardType="email-address"
-              placeholderTextColor="#ccc"
-              editable={!loading}
-            />
-          </View>
+          {/* EMAIL */}
+          <TextInput
+            style={styles.input}
+            placeholder="Email"
+            placeholderTextColor="#999"
+            value={email}
+            onChangeText={setEmail}
+            editable={!loading}
+            keyboardType="email-address"
+            autoCapitalize="none"
+          />
 
-          <View style={styles.formGroup}>
-            <Text style={styles.label}>Contraseña</Text>
-            <TextInput
-              style={styles.input}
-              placeholder="••••••••"
-              value={password}
-              onChangeText={setPassword}
-              secureTextEntry
-              placeholderTextColor="#ccc"
-              editable={!loading}
-            />
-          </View>
+          {/* PASSWORD */}
+          <TextInput
+            style={styles.input}
+            placeholder="Contraseña"
+            placeholderTextColor="#999"
+            value={password}
+            onChangeText={setPassword}
+            editable={!loading}
+            secureTextEntry
+            autoCapitalize="none"
+          />
 
-          {error && <Text style={styles.error}>{error}</Text>}
-
+          {/* BUTTON */}
           <TouchableOpacity
             style={[styles.button, loading && styles.buttonDisabled]}
-            onPress={handleLogin}
+            onPress={handleAuth}
             disabled={loading}
           >
             {loading ? (
               <ActivityIndicator color="#fff" />
             ) : (
-              <Text style={styles.buttonText}>Iniciar sesión</Text>
+              <Text style={styles.buttonText}>
+                {isLogin ? 'Iniciar Sesión' : 'Crear Cuenta'}
+              </Text>
             )}
+          </TouchableOpacity>
+
+          {/* TOGGLE */}
+          <TouchableOpacity
+            onPress={() => setIsLogin(!isLogin)}
+            disabled={loading}
+          >
+            <Text style={styles.toggleText}>
+              {isLogin
+                ? '¿No tienes cuenta? Regístrate aquí'
+                : '¿Ya tienes cuenta? Inicia sesión aquí'}
+            </Text>
           </TouchableOpacity>
         </View>
 
+        {/* FOOTER */}
         <View style={styles.footer}>
-          <Text style={styles.footerText}>¿No tienes cuenta? </Text>
-          <TouchableOpacity
-            onPress={() => navigation.navigate('RegisterScreen')}
-            disabled={loading}
-          >
-            <Text style={styles.footerLink}>Regístrate aquí</Text>
-          </TouchableOpacity>
+          <Text style={styles.footerText}>
+            ❤️ Encuentra tu persona ideal hoy
+          </Text>
         </View>
-      </ScrollView>
-    </KeyboardAvoidingView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
-};
+}
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: '#0a0a0a',
   },
-  scrollView: {
+  inner: {
     flex: 1,
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
   },
   header: {
     alignItems: 'center',
-    marginTop: 60,
-    marginBottom: 40,
+    marginTop: 40,
   },
-  logo: {
-    fontSize: 36,
-    fontWeight: '700',
-    color: '#ff4458',
-    marginBottom: 8,
+  title: {
+    fontSize: 48,
+    fontWeight: 'bold',
+    color: '#FF1493',
+    marginBottom: 10,
   },
   subtitle: {
-    fontSize: 14,
-    color: '#999',
+    fontSize: 18,
+    color: '#ccc',
   },
   form: {
-    paddingHorizontal: 20,
-    marginBottom: 20,
-  },
-  formGroup: {
-    marginBottom: 16,
-  },
-  label: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#000',
-    marginBottom: 8,
+    marginVertical: 40,
   },
   input: {
-    borderWidth: 1,
-    borderColor: '#e0e0e0',
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    fontSize: 14,
-    backgroundColor: '#fafafa',
-    color: '#000',
-  },
-  error: {
-    color: '#ff4458',
-    fontSize: 13,
+    backgroundColor: '#1a1a1a',
+    borderRadius: 12,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
     marginBottom: 16,
+    color: '#fff',
+    fontSize: 16,
+    borderWidth: 1,
+    borderColor: '#333',
   },
   button: {
-    backgroundColor: '#ff4458',
-    paddingVertical: 12,
-    borderRadius: 8,
+    backgroundColor: '#FF1493',
+    borderRadius: 12,
+    paddingVertical: 16,
     alignItems: 'center',
-    marginTop: 8,
+    marginTop: 24,
+  },
+  buttonDisabled: {
+    opacity: 0.6,
   },
   buttonText: {
     color: '#fff',
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: 'bold',
   },
-  buttonDisabled: {
-    opacity: 0.5,
+  toggleText: {
+    color: '#FF1493',
+    textAlign: 'center',
+    marginTop: 20,
+    fontSize: 14,
+    textDecorationLine: 'underline',
   },
   footer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 30,
+    marginBottom: 40,
   },
   footerText: {
-    fontSize: 13,
-    color: '#999',
-  },
-  footerLink: {
-    fontSize: 13,
-    color: '#ff4458',
-    fontWeight: '600',
+    color: '#666',
+    fontSize: 14,
   },
 });

@@ -1,6 +1,6 @@
 ╔════════════════════════════════════════════════════════════════════════════╗
-║                   TANGUITO PRODUCCIÓN - SESIÓN FINALIZADA               ║
-║               Backend 100% Listo • Frontend 85% • Deploy Ready 🚀        ║
+║ TANGUITO PRODUCCIÓN - SESIÓN FINALIZADA ║
+║ Backend 100% Listo • Frontend 85% • Deploy Ready 🚀 ║
 ╚════════════════════════════════════════════════════════════════════════════╝
 
 📊 RESUMEN DE ENTREGABLES
@@ -11,84 +11,84 @@
 
 📂 Backend (BD + Servidor)
 ├─ ✅ SCHEMA_PRODUCCION.sql (350+ líneas)
-│  ├─ 8 tablas (profiles, user_streaks, content_reports, referrals, likes, 
-│  │  matches, premium_subscriptions, notifications_logs)
-│  ├─ RLS habilitado (seguridad)
-│  ├─ 3 funciones PL/pgSQL (add_coins, subtract_coins, create_like_match)
-│  └─ 2 vistas (nearby_users, top_referrers)
+│ ├─ 8 tablas (profiles, user_streaks, content_reports, referrals, likes,
+│ │ matches, premium_subscriptions, notifications_logs)
+│ ├─ RLS habilitado (seguridad)
+│ ├─ 3 funciones PL/pgSQL (add_coins, subtract_coins, create_like_match)
+│ └─ 2 vistas (nearby_users, top_referrers)
 
 └─ ✅ supabase/functions/mercadopago-webhook/ (EDGE FUNCTION)
-   ├─ index.ts (procesa webhooks de MP)
-   └─ deno.json (configuración)
+├─ index.ts (procesa webhooks de MP)
+└─ deno.json (configuración)
 
 💳 Servicios (React Native)
 ├─ ✅ src/services/mercadoPagoPeruService.ts (400+ líneas)
-│  ├─ 3 planes: Oro (S/ 9.99), Pro (S/ 14.99), Elite (S/ 24.99)
-│  ├─ Métodos:
-│  │  ├─ createPaymentPreference() → abre MP checkout
-│  │  ├─ activatePremiumFromWebhook() → SOLO webhook
-│  │  ├─ getPremiumStatus()
-│  │  ├─ getPaymentHistory()
-│  │  └─ cancelSubscription()
-│  └─ Integración con deep linking
+│ ├─ 3 planes: Oro (S/ 9.99), Pro (S/ 14.99), Elite (S/ 24.99)
+│ ├─ Métodos:
+│ │ ├─ createPaymentPreference() → abre MP checkout
+│ │ ├─ activatePremiumFromWebhook() → SOLO webhook
+│ │ ├─ getPremiumStatus()
+│ │ ├─ getPaymentHistory()
+│ │ └─ cancelSubscription()
+│ └─ Integración con deep linking
 
 📱 Pantallas (React Native)
 ├─ ✅ src/screens/SubscriptionScreen.tsx (500+ líneas)
-│  ├─ Display 3 planes disponibles
-│  ├─ Botón "Comprar" integrado
-│  ├─ Mostrar coins actuales
-│  ├─ Premium status
-│  └─ FAQ section
+│ ├─ Display 3 planes disponibles
+│ ├─ Botón "Comprar" integrado
+│ ├─ Mostrar coins actuales
+│ ├─ Premium status
+│ └─ FAQ section
 
 └─ ✅ src/screens/PaymentScreens.tsx (600+ líneas)
-   ├─ PaymentSuccessScreen (🎉 éxito)
-   ├─ PaymentFailureScreen (❌ rechazo)
-   └─ PaymentPendingScreen (⏳ procesando)
+├─ PaymentSuccessScreen (🎉 éxito)
+├─ PaymentFailureScreen (❌ rechazo)
+└─ PaymentPendingScreen (⏳ procesando)
 
 🧭 Navegación
 ├─ ✅ src/navigation/RootNavigator.tsx (400+ líneas)
-│  ├─ NavigationContainer con deep linking
-│  ├─ LinkingOptions configuradas
-│  ├─ Deep links: tanguito://payment-success|failure|pending
-│  ├─ useDeepLinkHandler hook
-│  └─ Rutas mapeadas correctamente
+│ ├─ NavigationContainer con deep linking
+│ ├─ LinkingOptions configuradas
+│ ├─ Deep links: tanguito://payment-success|failure|pending
+│ ├─ useDeepLinkHandler hook
+│ └─ Rutas mapeadas correctamente
 
 ⚙️ Configuración
 ├─ ✅ app.json (ACTUALIZADO - JSON puro)
-│  ├─ scheme: "tanguito://" para deep linking
-│  ├─ iOS: Camera, Microphone, Location permisos
-│  ├─ Android: CAMERA, RECORD_AUDIO, ACCESS_FINE_LOCATION permisos
-│  ├─ Android: Intent filters para deep linking
-│  ├─ Plugins: expo-notifications, expo-camera, expo-location
-│  ├─ ✅ ELIMINADO: Firebase config (CERO Firebase)
-│  ├─ Extra config: supabaseUrl, supabaseAnonKey, mercadoPagoPublicKey
-│  └─ EAS updates configuration
+│ ├─ scheme: "tanguito://" para deep linking
+│ ├─ iOS: Camera, Microphone, Location permisos
+│ ├─ Android: CAMERA, RECORD_AUDIO, ACCESS_FINE_LOCATION permisos
+│ ├─ Android: Intent filters para deep linking
+│ ├─ Plugins: expo-notifications, expo-camera, expo-location
+│ ├─ ✅ ELIMINADO: Firebase config (CERO Firebase)
+│ ├─ Extra config: supabaseUrl, supabaseAnonKey, mercadoPagoPublicKey
+│ └─ EAS updates configuration
 
 📚 Documentación
 ├─ ✅ INTEGRATION_GUIDE.md (600+ líneas)
-│  ├─ Estructura de carpetas completa
-│  ├─ Setup paso a paso
-│  ├─ Flujo de pago completo
-│  ├─ Deploy a producción
-│  ├─ Testing de cada componente
-│  └─ Checklist before production
+│ ├─ Estructura de carpetas completa
+│ ├─ Setup paso a paso
+│ ├─ Flujo de pago completo
+│ ├─ Deploy a producción
+│ ├─ Testing de cada componente
+│ └─ Checklist before production
 
 ├─ ✅ README_PRODUCCION.md (400+ líneas)
-│  ├─ Resumen ejecutivo
-│  ├─ Status actual (Backend 100%, Frontend 85%)
-│  ├─ Qué falta por hacer
-│  ├─ Próximos pasos (prioridad)
-│  ├─ Ficheros creados
-│  └─ Checklist rápido
+│ ├─ Resumen ejecutivo
+│ ├─ Status actual (Backend 100%, Frontend 85%)
+│ ├─ Qué falta por hacer
+│ ├─ Próximos pasos (prioridad)
+│ ├─ Ficheros creados
+│ └─ Checklist rápido
 
 └─ ✅ COMANDOS_PRODUCCION.md (200+ líneas)
-   ├─ Setup Supabase CLI
-   ├─ Deploy Edge Function (copiar-pegar)
-   ├─ Ejecutar schema
-   ├─ Configurar webhook
-   ├─ Testing del flujo
-   ├─ Build para producción
-   └─ Troubleshooting
+├─ Setup Supabase CLI
+├─ Deploy Edge Function (copiar-pegar)
+├─ Ejecutar schema
+├─ Configurar webhook
+├─ Testing del flujo
+├─ Build para producción
+└─ Troubleshooting
 
 ═════════════════════════════════════════════════════════════════════════════
 
@@ -149,73 +149,79 @@ SEGURIDAD (100% VERIFICADO) ✅
 ───────────────────────────────────────
 
 ▶︎ Ejecutar SCHEMA_PRODUCCION.sql en Supabase
-  Panel: https://supabase.co/dashboard
-  → SQL Editor → New Query → Pegar schema → Run
-  Verificar: 8 tablas creadas
+Panel: https://supabase.co/dashboard
+→ SQL Editor → New Query → Pegar schema → Run
+Verificar: 8 tablas creadas
 
 ▶︎ Deploy Edge Function
-  $ supabase login
-  $ supabase link --project-ref [tu-proyecto-id]
-  $ supabase secrets set MP_ACCESS_TOKEN="sk_live_..."
-  $ supabase functions deploy mercadopago-webhook --no-verify-jwt
-  Verificar: Supabase > Functions > mercadopago-webhook (VERDE)
+$ supabase login
+$ supabase link --project-ref [tu-proyecto-id]
+$ supabase secrets set MP*ACCESS_TOKEN="sk_live*..."
+$ supabase functions deploy mercadopago-webhook --no-verify-jwt
+Verificar: Supabase > Functions > mercadopago-webhook (VERDE)
 
 ▶︎ Configurar webhook en Mercado Pago
-  https://www.mercadopago.com.pe/dashboard
-  → Webhooks → New → URL: https://[tu-proyecto].supabase.co/functions/v1/mercadopago-webhook
-  → Event: payment.updated → Save
+https://www.mercadopago.com.pe/dashboard
+→ Webhooks → New → URL: https://[tu-proyecto].supabase.co/functions/v1/mercadopago-webhook
+→ Event: payment.updated → Save
 
 ▶︎ Actualizar app.json con credenciales
-  extra.supabaseUrl = tu URL
-  extra.supabaseAnonKey = tu key
-  extra.mercadoPagoPublicKey = tu public key
+extra.supabaseUrl = tu URL
+extra.supabaseAnonKey = tu key
+extra.mercadoPagoPublicKey = tu public key
 
 2️⃣ IMPORTANTE (ESTA SEMANA - 2 horas):
 ──────────────────────────────────────
 
 ▶︎ Crear AuthContext.tsx
-  - Supabase Auth (email/password)
-  - onAuthStateChange listener
-  - Cargar perfil usuario
-  - Persistir sesión
+
+- Supabase Auth (email/password)
+- onAuthStateChange listener
+- Cargar perfil usuario
+- Persistir sesión
 
 ▶︎ Crear HomeScreen.tsx
-  - Query nearby_users view
-  - Display perfiles en cards
-  - Like/Pass buttons
-  - Redirect a SubscriptionScreen si no hay coins
+
+- Query nearby_users view
+- Display perfiles en cards
+- Like/Pass buttons
+- Redirect a SubscriptionScreen si no hay coins
 
 ▶︎ Actualizar App.tsx
-  - Importar NavigationStack
-  - Importar AuthProvider
-  - Useeffect para deep links
+
+- Importar NavigationStack
+- Importar AuthProvider
+- Useeffect para deep links
 
 3️⃣ NORMAL (ANTES DE PRODUCCIÓN - 3 horas):
 ────────────────────────────────────────────
 
 ▶︎ Crear ChatScreen
-  - Realtime updates
-  - Send/receive messages
+
+- Realtime updates
+- Send/receive messages
 
 ▶︎ Crear ProfileScreen
-  - Edit username, bio, fotos
-  - View coins balance
-  - Premium status widget
+
+- Edit username, bio, fotos
+- View coins balance
+- Premium status widget
 
 ▶︎ Crear LikesScreen
-  - Show profiles that liked you (premium only)
+
+- Show profiles that liked you (premium only)
 
 4️⃣ DEPLOY (FINAL - 1 día):
 ─────────────────────────────
 
 ▶︎ Build con EAS
-  npm install -g eas-cli
-  eas build --platform ios
-  eas build --platform android
+npm install -g eas-cli
+eas build --platform ios
+eas build --platform android
 
 ▶︎ Enviar a stores
-  eas submit --platform ios  (necesita Developer Account Apple)
-  eas submit --platform android (necesita Google Play Developer)
+eas submit --platform ios (necesita Developer Account Apple)
+eas submit --platform android (necesita Google Play Developer)
 
 ═════════════════════════════════════════════════════════════════════════════
 
@@ -302,30 +308,30 @@ VERIFICAR PRIMERO:
 ═════════════════════════════════════════════════════════════════════════════
 
 Backend:
-  [ ] SCHEMA_PRODUCCION.sql ejecutado en Supabase
-  [ ] 8 tablas creadas (verificar en Table Editor)
-  [ ] RLS habilitado (verificar en profiles table)
-  
+[ ] SCHEMA_PRODUCCION.sql ejecutado en Supabase
+[ ] 8 tablas creadas (verificar en Table Editor)
+[ ] RLS habilitado (verificar en profiles table)
+
 Edge Function:
-  [ ] mercadopago-webhook deployed
-  [ ] MP_ACCESS_TOKEN en secrets
-  [ ] Webhook registrado en MP dashboard
-  
+[ ] mercadopago-webhook deployed
+[ ] MP_ACCESS_TOKEN en secrets
+[ ] Webhook registrado en MP dashboard
+
 Frontend:
-  [ ] app.json actualizado con credentials
-  [ ] Supabase URL + key correctas
-  [ ] MP public key correcta
-  [ ] Deep linking scheme = "tanguito"
-  
+[ ] app.json actualizado con credentials
+[ ] Supabase URL + key correctas
+[ ] MP public key correcta
+[ ] Deep linking scheme = "tanguito"
+
 Documentación:
-  [ ] README_PRODUCCION.md leído
-  [ ] INTEGRATION_GUIDE.md guardado
-  [ ] COMANDOS_PRODUCCION.md favoriteado
-  
+[ ] README_PRODUCCION.md leído
+[ ] INTEGRATION_GUIDE.md guardado
+[ ] COMANDOS_PRODUCCION.md favoriteado
+
 Testing:
-  [ ] Deep link test: xcrun simctl openurl booted "tanguito://payment-success"
-  [ ] Supabase conecta (verificar en AuthContext)
-  [ ] MP API responde (test con getAvailablePlans())
+[ ] Deep link test: xcrun simctl openurl booted "tanguito://payment-success"
+[ ] Supabase conecta (verificar en AuthContext)
+[ ] MP API responde (test con getAvailablePlans())
 
 ═════════════════════════════════════════════════════════════════════════════
 
@@ -347,7 +353,7 @@ Si hay error:
    → Android: adb shell am start -W -a android.intent.action.VIEW -d "tanguito://payment-success" com.tanguito.app
 
 4. MP no procesa:
-   → Verificar que accesso token es de PRODUCTION (sk_live_)
+   → Verificar que accesso token es de PRODUCTION (sk*live*)
    → Verificar webhook URL en MP dashboard
    → Ver logs en Supabase > Functions > mercadopago-webhook
 
@@ -357,17 +363,17 @@ Si hay error:
 ═════════════════════════════════════════════════════════════════════════════
 
 🟢 BACKEND: 100% Listo para producción
-   └─ Todos los servicios, BD, Edge Functions: DONE
-   
+└─ Todos los servicios, BD, Edge Functions: DONE
+
 🟡 FRONTEND: 85% Listo
-   └─ Pago 100% OK
-   └─ Descubrimiento: Falta HomeScreen
-   └─ Chat: Falta ChatScreen
-   
+└─ Pago 100% OK
+└─ Descubrimiento: Falta HomeScreen
+└─ Chat: Falta ChatScreen
+
 🟢 DEPLOYMENT: Ready to go
-   └─ Estructura EAS: OK
-   └─ Configuración: OK
-   └─ Deep linking: OK
+└─ Estructura EAS: OK
+└─ Configuración: OK
+└─ Deep linking: OK
 
 ═════════════════════════════════════════════════════════════════════════════
 

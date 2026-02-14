@@ -40,6 +40,7 @@
 **Ubicación:** `src/services/pushNotificationService.ts`
 
 **Funciones:**
+
 - `registerForPushNotifications(userId)` - Registrar dispositivo
 - `sendValentine14Promotion(userId, email)` - Enviar notificación
 - `trackNotificationClick(event)` - Registrar clicks
@@ -48,6 +49,7 @@
 - `cleanup()` - Limpiar listeners
 
 **Características:**
+
 - ✅ Cross-platform (iOS + Android)
 - ✅ Usa Expo Notifications
 - ✅ Manejo automático de permisos
@@ -56,10 +58,11 @@
 - ✅ Tracking completo de clicks
 
 **Payload de notificación:**
+
 ```
 Título: ¡Cupido no espera! 🏹🔥
-Cuerpo: No pases este 14 solo. Tienes 5 nuevos "Likes" 
-        esperando. ¡Desbloquea Tanguito Oro con 50% de 
+Cuerpo: No pases este 14 solo. Tienes 5 nuevos "Likes"
+        esperando. ¡Desbloquea Tanguito Oro con 50% de
         descuento y haz match hoy!
 ```
 
@@ -70,6 +73,7 @@ Cuerpo: No pases este 14 solo. Tienes 5 nuevos "Likes"
 **Ubicación:** `src/services/Valentine14NotificationScheduler.ts`
 
 **Funciones principales:**
+
 - `registerValentine14Task()` - Registrar tarea de fondo
 - `executeValentine14Campaign()` - Ejecutar campaña el 14 Feb
 - `getTargetUsers()` - Obtener usuarios elegibles
@@ -77,12 +81,14 @@ Cuerpo: No pases este 14 solo. Tienes 5 nuevos "Likes"
 - `getTimeUntilValentine()` - Tiempo faltante
 
 **Targeting (usuarios elegibles):**
+
 - ✅ Sin plan premium activo (is_premium = false)
 - ✅ No baneados
 - ✅ Que NO recibieron la notificación aún
 - ✅ Con token push registrado
 
 **Características:**
+
 - ✅ Ejecuta el 14 Feb a las 10:00 AM
 - ✅ Usa expo-background-fetch (corre en segundo plano)
 - ✅ Envía en lotes para no saturar
@@ -96,6 +102,7 @@ Cuerpo: No pases este 14 solo. Tienes 5 nuevos "Likes"
 **Ubicación:** `VALENTINE14_INTEGRATION.md`
 
 **Contenidos:**
+
 - ✅ Instalación de npm packages
 - ✅ Setup en App.tsx
 - ✅ Configuración .env
@@ -112,6 +119,7 @@ Cuerpo: No pases este 14 solo. Tienes 5 nuevos "Likes"
 **Ubicación:** `src/components/Valentine14NotificationAlert.tsx`
 
 **Componente React Native:**
+
 - ✅ Modal animated con Lottie
 - ✅ Diseño atractivo con emojis
 - ✅ Card con sombra y gradientes
@@ -122,6 +130,7 @@ Cuerpo: No pases este 14 solo. Tienes 5 nuevos "Likes"
 - ✅ Badge de seguridad del pago
 
 **Emojis:**
+
 - 🏹 Cupido
 - 🔥 Fire (urgencia)
 - 💕 Corazón
@@ -180,6 +189,7 @@ Usuario completa pago en Mercado Pago
 ## 💰 DATOS DE LA VENTA
 
 ### Plan: **Tanguito Oro**
+
 - Precio original: **$599 ARS**
 - Con 50% descuento: **$299 ARS**
 - Beneficios:
@@ -190,6 +200,7 @@ Usuario completa pago en Mercado Pago
   - Duración: 30 días
 
 ### Otros planes disponibles (para comparación):
+
 - **Starter:** $299 → 1,000 coins
 - **Pro:** $599 → 2,500 coins
 - **Elite:** $999 → 5,000 coins
@@ -201,19 +212,20 @@ Usuario completa pago en Mercado Pago
 
 **La tabla `notifications_logs` trackea:**
 
-| Campo | Qué mide |
-|-------|----------|
-| `sent_at` | Cuándo se envió |
-| `delivered_at` | Cuándo llegó |
-| `clicked_at` | Cuándo hizo click |
-| `is_clicked` | Boolean: click sí/no |
-| `redirect_path` | Dónde se redirigió |
-| `was_opened_app` | App se abrió |
-| `status` | sent/delivered/clicked/failed |
-| `campaign_name` | 'Valentine14-2026' |
-| `offer_discount_percent` | 50 |
+| Campo                    | Qué mide                      |
+| ------------------------ | ----------------------------- |
+| `sent_at`                | Cuándo se envió               |
+| `delivered_at`           | Cuándo llegó                  |
+| `clicked_at`             | Cuándo hizo click             |
+| `is_clicked`             | Boolean: click sí/no          |
+| `redirect_path`          | Dónde se redirigió            |
+| `was_opened_app`         | App se abrió                  |
+| `status`                 | sent/delivered/clicked/failed |
+| `campaign_name`          | 'Valentine14-2026'            |
+| `offer_discount_percent` | 50                            |
 
 **Métricas calculadas:**
+
 ```
 CTR (Click-Through Rate) = (clicks / enviados) * 100
 Ej: 2500 clicks / 10000 enviados = 25% CTR
@@ -227,6 +239,7 @@ Ej: 500 compras / 2500 clicks = 20% conversión
 ## 🚀 PASO A PASO - IMPLEMENTACIÓN
 
 ### PASO 1: SQL Schema
+
 ```
 1. Abre Supabase Dashboard
 2. SQL Editor > New Query
@@ -236,15 +249,17 @@ Ej: 500 compras / 2500 clicks = 20% conversión
 ```
 
 ### PASO 2: Instalar dependencias
+
 ```bash
 npm install expo-notifications expo-device expo-background-fetch expo-task-manager
 npm install expo-server-sdk node-fetch  # Para backend
 ```
 
 ### PASO 3: Setup en App.tsx
+
 ```typescript
-import { pushNotificationService } from './src/services/pushNotificationService';
-import { valentine14Scheduler } from './src/services/Valentine14NotificationScheduler';
+import { pushNotificationService } from "./src/services/pushNotificationService";
+import { valentine14Scheduler } from "./src/services/Valentine14NotificationScheduler";
 
 useEffect(() => {
   const setupPush = async () => {
@@ -257,24 +272,27 @@ useEffect(() => {
 ```
 
 ### PASO 4: Configurar .env
+
 ```
 REACT_NATIVE_SUPABASE_URL=https://tuproyecto.supabase.co
 REACT_NATIVE_SUPABASE_ANON_KEY=eye...xxxxx
 ```
 
 ### PASO 5: Deep linking (React Navigation)
+
 ```typescript
 const linking = {
-  prefixes: ['tanguito://', 'https://tanguito.app'],
+  prefixes: ["tanguito://", "https://tanguito.app"],
   config: {
     screens: {
-      SubscriptionScreen: 'subscription/:planType/:discount',
+      SubscriptionScreen: "subscription/:planType/:discount",
     },
   },
 };
 ```
 
 ### PASO 6: Integrar Alert Component
+
 ```typescript
 <Valentine14NotificationAlert
   visible={showAlert}
@@ -292,30 +310,34 @@ const linking = {
 ```
 
 ### PASO 7: Setup Backend Job (Node.js)
+
 ```bash
 npm install node-schedule
 ```
 
 `backend/schedule-valentine.js`:
+
 ```javascript
-schedule.scheduleJob('0 10 14 2 *', async () => {
+schedule.scheduleJob("0 10 14 2 *", async () => {
   // Ejecuta 14 Feb a las 10 AM exactas
   await valentine14Scheduler.executeValentine14Campaign();
 });
 ```
 
 ### PASO 8: Testing
+
 ```typescript
 // Botón de testing en Dev Menu
 const testNotification = async () => {
   await pushNotificationService.sendValentine14Promotion(
-    'test-user-id',
-    'test@example.com'
+    "test-user-id",
+    "test@example.com",
   );
 };
 ```
 
 ### PASO 9: Monitoreo
+
 ```typescript
 const stats = await valentine14Scheduler.getCampaignDashboard();
 console.log(`
@@ -352,12 +374,14 @@ console.log(`
 ## ⚠️ CONSIDERACIONES IMPORTANTES
 
 ### Zona horaria
+
 ```
 La notificación se envía a las 10:00 AM
 ¿Es hora local del usuario o UTC?
 ```
 
 Opciones:
+
 1. **UTC fijo:** Mismo para todos
 2. **Local:** Cada usuario en su timezone (más complejo)
 3. **Híbrido:** Enviar en lotes por zona
@@ -365,16 +389,19 @@ Opciones:
 Recomendación: **Usar UTC 10:00 AM** para simplificar
 
 ### Frecuencia de envío
+
 - ✅ **Una vez por usuario** (ya lo filtra)
 - ✅ No enviar dos años seguidos sin revisión
 - ✅ Respetar opt-in/opt-out de push
 
 ### Cumplimiento legal
+
 - ✅ Incluir link para darse de baja de notificaciones
 - ✅ Cumplir GDPR/CCPA si aplica
 - ✅ No enviar spam (solo 1 notificación ese día)
 
 ### Límites técnicos
+
 - ✅ Expo permite ~1000 notifs/segundo
 - ✅ Base de datos: 5000+ usuarios sin problema
 - ✅ Si >10k usuarios: usar delivery queue
@@ -419,6 +446,7 @@ Recomendación: **Usar UTC 10:00 AM** para simplificar
 ## 🎁 EJEMPLO COMPLETO: DE CÓDIGO A PRODUCCIÓN
 
 ### Backend: Schedule Job
+
 ```javascript
 // backend/schedule-valentine.js
 const schedule = require('node-schedule');
@@ -431,7 +459,7 @@ const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_KEY
 // Ejecutar 14 Feb a las 10 AM UTC
 schedule.scheduleJob('0 10 14 2 *', async () => {
   console.log('🚀 Enviando notificaciones...);
-  
+
   const { data: users } = await supabase
     .from('public.users')
     .select('metadata, id')
@@ -450,12 +478,13 @@ schedule.scheduleJob('0 10 14 2 *', async () => {
   for (const chunk of chunks) {
     await expo.sendPushNotificationsAsync(chunk);
   }
-  
+
   console.log('✅ Enviadas', messages.length, 'notificaciones');
 });
 ```
 
 ### Frontend: App.tsx Integration
+
 ```typescript
 export default function App() {
   useEffect(() => {
@@ -480,6 +509,7 @@ export default function App() {
 ## 📈 RESULTADOS ESPERADOS
 
 **Meta conservadora (Testing):**
+
 - Usuarios enviados: 1,000
 - CTR esperado: 15-25%
 - Clicks esperados: 150-250
@@ -488,6 +518,7 @@ export default function App() {
 - Ingresos: ~$2,093 - $7,475 ARS
 
 **Meta optimista (Con buen diseño):**
+
 - Users enviados: 10,000
 - CTR: 25-35%
 - Conversion: 15-20% de los clicks

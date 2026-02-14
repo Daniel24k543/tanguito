@@ -1,8 +1,8 @@
 ╔════════════════════════════════════════════════════════════════════════════╗
-║                      ✅ SETUP COMPLETADO 90%                               ║
-║              Solo Falta: TUS CREDENCIALES SUPABASE + MP                   ║
-║                                                                            ║
-║        Tanguito APK está LISTO para producción sin CRASHES! 🚀             ║
+║ ✅ SETUP COMPLETADO 90% ║
+║ Solo Falta: TUS CREDENCIALES SUPABASE + MP ║
+║ ║
+║ Tanguito APK está LISTO para producción sin CRASHES! 🚀 ║
 ╚════════════════════════════════════════════════════════════════════════════╝
 
 # ✅ LO QUE YA ESTÁ HECHO
@@ -10,21 +10,21 @@
 ```
 [✅] HomeScreen creada (500+ líneas)
      └─ Tinder-style swipe interface
-     
-[✅] AuthContext creada (300+ líneas)  
+
+[✅] AuthContext creada (300+ líneas)
      └─ Supabase Auth + session management
-     
+
 [✅] supabaseClient.ts creada (100+ líneas)
      └─ Tipos TypeScript + config
-     
+
 [✅] App.tsx actualizada
      └─ Ahora usa AuthProvider + RootNavigator
-     
+
 [✅] package.json limpiado
      └─ ✅ FIREBASE ELIMINADO (0 referencias)
      └─ ✅ Dependencias esenciales instaladas
      └─ ✅ npm install SUCCESS
-     
+
 [✅] Documentación lista
      └─ 1_CREDENCIALES_SETUP.md (instrucciones paso a paso)
      └─ 2_SETUP_RAPIDO.md (guía rápida)
@@ -40,7 +40,9 @@ Solo necesito 4 datos de TI para terminar. SIN estas credenciales, la app crashe
 ## DATOS REQUERIDOS
 
 ### 1️⃣ SUPABASE URL
+
 **Dónde:** https://supabase.com/dashboard
+
 - Click en tu proyecto "Tanguito"
 - Settings → API
 - Copy "Project URL" (formato: `https://XXXXX.supabase.co`)
@@ -50,7 +52,9 @@ Mi SUPABASE URL es: _________________________________
 ```
 
 ### 2️⃣ SUPABASE ANON KEY
+
 **Dónde:** Mismo lugar, Settings → API
+
 - Copy "anon public" key
 - Empieza con: `eyJ`
 
@@ -59,7 +63,9 @@ Mi SUPABASE ANON KEY es: _________________________________
 ```
 
 ### 3️⃣ MERCADO PAGO PUBLIC KEY
+
 **Dónde:** https://www.mercadopago.com/developers/panel
+
 - Credentials (Credenciales)
 - ⚠️ IMPORTANTE: Asegúrate que esté en "PRODUCTION" (no Sandbox!)
 - Copy "Public key" (formato: `APP_USR-XXXXX`)
@@ -69,11 +75,14 @@ Mi MERCADO PAGO PUBLIC KEY es: _________________________________
 ```
 
 ### 4️⃣ EAS PROJECT ID
+
 **Dóṇde:** https://expo.dev/projects
+
 - Busca tu proyecto "tanguito"
 - Copy el ID (UUID format)
 
 O en terminal:
+
 ```bash
 eas project info
 ```

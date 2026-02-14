@@ -68,18 +68,18 @@ c:\Users\magis\Pictures\Tanguito\
 
 ## 📊 ESTADÍSTICAS
 
-| Concepto | Total |
-|----------|-------|
-| **Pantallas** | 11 |
-| **Servicios** | 7 |
-| **Stores Zustand** | 3 |
-| **Métodos de servicio** | 40+ |
-| **Tipos TypeScript** | 15+ |
-| **Archivos TS(X)** | 29 |
-| **Archivos config** | 6 |
-| **Documentos guía** | 7 |
-| **Líneas de código** | 8,000+ |
-| **Caracteres total** | 350,000+ |
+| Concepto                | Total    |
+| ----------------------- | -------- |
+| **Pantallas**           | 11       |
+| **Servicios**           | 7        |
+| **Stores Zustand**      | 3        |
+| **Métodos de servicio** | 40+      |
+| **Tipos TypeScript**    | 15+      |
+| **Archivos TS(X)**      | 29       |
+| **Archivos config**     | 6        |
+| **Documentos guía**     | 7        |
+| **Líneas de código**    | 8,000+   |
+| **Caracteres total**    | 350,000+ |
 
 ---
 
@@ -88,6 +88,7 @@ c:\Users\magis\Pictures\Tanguito\
 ### 📝 CONFIGURACIÓN
 
 #### `package.json` (110 líneas)
+
 - Dependencias principales:
   - `react-native`: Build Android/iOS
   - `expo`: CLI y tooling
@@ -99,6 +100,7 @@ c:\Users\magis\Pictures\Tanguito\
 - Scripts: start, build, eject
 
 #### `app.json` (80 líneas)
+
 - Nombre: "Tanguito"
 - Versión: 1.0.0
 - Icons y splash
@@ -108,17 +110,20 @@ c:\Users\magis\Pictures\Tanguito\
 - Versión Android/iOS
 
 #### `tsconfig.json` (30 líneas)
+
 - Target: ES2020
 - Module: ESNext
 - Lib: DOM, ES2020
 - Strict mode: true
 
 #### `eas.json` (50 líneas)
+
 - Build profiles: preview, production
 - Distribution: eas
 - Platform: android, ios
 
 #### `.gitignore` (40 líneas)
+
 - node_modules
 - .expo
 - dist
@@ -126,7 +131,9 @@ c:\Users\magis\Pictures\Tanguito\
 - .env
 
 #### `.env.example` (15 líneas)
+
 Plantilla de variables:
+
 ```
 FIREBASE_API_KEY=
 FIREBASE_AUTH_DOMAIN=
@@ -140,6 +147,7 @@ MERCADO_PAGO_KEY=
 ### ⚙️ CONFIGURACIÓN AVANZADA
 
 #### `src/config/firebase.ts` (35 líneas)
+
 ```typescript
 - initializeApp(firebaseConfig)
 - getDatabase(app)
@@ -150,6 +158,7 @@ MERCADO_PAGO_KEY=
 ```
 
 #### `src/config/supabase.ts` (25 líneas)
+
 ```typescript
 - createClient(URL, KEY)
 - Métodos: from().select(), .insert(), .update(), .delete()
@@ -162,6 +171,7 @@ MERCADO_PAGO_KEY=
 #### `src/types/index.ts` (180 líneas)
 
 **Interfaces:**
+
 - `User`: Perfil completo usuario
 - `Match`: Pareja matched
 - `Message`: Mensajes privados
@@ -176,6 +186,7 @@ MERCADO_PAGO_KEY=
 ### 📦 STATE MANAGEMENT (Zustand)
 
 #### `src/store/authStore.ts` (40 líneas)
+
 ```typescript
 Types:
 - user: User | null
@@ -183,12 +194,13 @@ Types:
 
 Methods:
 - setUser(user)
-- setLoading(flag)  
+- setLoading(flag)
 - logout()
 - getCurrentUser()
 ```
 
 #### `src/store/matchStore.ts` (50 líneas)
+
 ```typescript
 Types:
 - matches: Match[]
@@ -202,6 +214,7 @@ Methods:
 ```
 
 #### `src/store/appStore.ts` (60 líneas)
+
 ```typescript
 Types:
 - sorteos: Sorteo[]
@@ -221,7 +234,9 @@ Methods:
 ### 🔐 SERVICIOS (Business Logic)
 
 #### `src/services/authService.ts` (120 líneas)
+
 **Exporta:**
+
 - `register(email, password, userData)` → User
 - `login(email, password)` → User
 - `logout()` → void
@@ -231,7 +246,9 @@ Methods:
 - `verifyReferralCode(code)` → boolean
 
 #### `src/services/userService.ts` (140 líneas)
+
 **Exporta:**
+
 - `verifyDNI(userId, dniNumber)` → void
 - `getUserProfile(userId)` → User
 - `updateProfile(userId, data)` → void
@@ -242,7 +259,9 @@ Methods:
 - `uploadProfilePhoto(userId, photoUri)` → string
 
 #### `src/services/matchService.ts` (150 líneas)
+
 **Exporta:**
+
 - `createMatch(userId1, userId2)` → Match
 - `getUserMatches(userId)` → Match[]
 - `sendMessage(matchId, senderId, text)` → Message
@@ -252,7 +271,9 @@ Methods:
 - `getMatchProfile(matchId, currentUserId)` → User
 
 #### `src/services/sorteoService.ts` (130 líneas)
+
 **Exporta:**
+
 - `createSorteo(data)` → Sorteo
 - `getAllSorteos()` → Sorteo[]
 - `joinSorteo(sorteoId, userId)` → void
@@ -261,7 +282,9 @@ Methods:
 - `getSorteoDetails(sorteoId)` → Sorteo
 
 #### `src/services/grupoService.ts` (140 líneas)
+
 **Exporta:**
+
 - `createGrupo(data)` → Grupo
 - `getAllGrupos()` → Grupo[]
 - `getGrupo(grupoId)` → Grupo
@@ -272,7 +295,9 @@ Methods:
 - `updateGrupoDescription(grupoId, desc)` → void
 
 #### `src/services/transactionService.ts` (160 líneas)
+
 **Exporta:**
+
 - `createTransaction(data)` → Transaction
 - `getUserTransactions(userId)` → Transaction[]
 - `processMercadoPagoPayment(userId, amount, description)` → Transaction
@@ -281,7 +306,9 @@ Methods:
 - `validateTransactionAmount(amount)` → boolean
 
 #### `src/services/securityService.ts` (100 líneas)
+
 **Exporta:**
+
 - `canAccessSorteos(user)` → boolean
 - `canAccessReferralProgram(user)` → boolean
 - `canAccessMatches(user)` → boolean
@@ -298,6 +325,7 @@ Methods:
 ### 🎨 PANTALLAS UI (Screens)
 
 #### `src/screens/LoginScreen.tsx` (120 líneas)
+
 - EmailInput
 - PasswordInput
 - LoginButton
@@ -307,6 +335,7 @@ Methods:
 - Loading state
 
 #### `src/screens/RegisterScreen.tsx` (150 líneas)
+
 - FullNameInput
 - EmailInput
 - PasswordInput
@@ -316,6 +345,7 @@ Methods:
 - ValidationMessages
 
 #### `src/screens/DNIVerificationScreen.tsx` (180 líneas)
+
 - DNI number input
 - ImagePicker (front)
 - ImagePicker (back)
@@ -325,6 +355,7 @@ Methods:
 - Progress indicator
 
 #### `src/screens/EditProfileScreen.tsx` (200 líneas)
+
 - ProfilePhotoUpload (1:1 crop)
 - FullNameInput
 - AgeInput
@@ -337,6 +368,7 @@ Methods:
 - Form validation
 
 #### `src/screens/MatchesScreen.tsx` (250 líneas)
+
 - CardStack with swipe gesture (PanResponder)
 - Card rotation on drag
 - Heart/Pass buttons
@@ -348,6 +380,7 @@ Methods:
 - Animated translation + opacity
 
 #### `src/screens/SorteosScreen.tsx` (200 líneas)
+
 - Sorteos list
 - Join buttons with cost
 - Spinning wheel animation (prize display)
@@ -358,6 +391,7 @@ Methods:
 - Próximo sorteo countdown
 
 #### `src/screens/ComunidadesScreen.tsx` (220 líneas)
+
 - MyGroups section (max 3/3)
 - Create group modal
 - Group name, description, image input
@@ -370,6 +404,7 @@ Methods:
 - Can't join if 3/3
 
 #### `src/screens/MonedasScreen.tsx` (240 líneas)
+
 - Coin balance display
 - PaquetesSection (5 tiers with discounts)
 - SubscriptionPlans (3 levels)
@@ -380,6 +415,7 @@ Methods:
 - Icon badges for discounts
 
 #### `src/screens/ReferidosScreen.tsx` (180 líneas)
+
 - Referral stats (count, coins earned)
 - Copy referral code button
 - Notification on copy
@@ -390,6 +426,7 @@ Methods:
 - Referral link display
 
 #### `src/screens/SettingsScreen.tsx` (230 líneas)
+
 - Email display
 - Name display
 - EditProfile link
@@ -407,6 +444,7 @@ Methods:
 ### 🗺️ NAVEGACIÓN
 
 #### `src/navigation/AppNavigator.tsx` (200 líneas)
+
 - RootNavigator with conditional auth
 - AuthStack:
   - LoginScreen
@@ -423,6 +461,7 @@ Methods:
 - Loading screen
 
 #### `src/App.tsx` (50 líneas)
+
 - AppNavigator wrapper
 - Font loading (opcional)
 - Firebase persistence check
@@ -432,6 +471,7 @@ Methods:
 ### 📚 DOCUMENTACIÓN
 
 #### `README.md` (300+ líneas)
+
 - Overview
 - Architecture
 - Features
@@ -442,6 +482,7 @@ Methods:
 - Deployment
 
 #### `QUICK_START.md` (150 líneas)
+
 - 5-minute setup
 - npm install
 - expo start
@@ -449,6 +490,7 @@ Methods:
 - Common issues
 
 #### `INSTALLATION_GUIDE.md` (200+ líneas)
+
 - Detailed step-by-step
 - System requirements
 - Troubleshooting
@@ -457,12 +499,14 @@ Methods:
 - Emulator setup
 
 #### `RESUMEN_FINAL.md` (200+ líneas)
+
 - What was built
 - Features checklist
 - Architecture summary
 - Next steps
 
 #### `NAVIGATION_MAP.md` (400+ líneas)
+
 - Visual flow diagrams
 - Screen layout ASCII
 - Data flow
@@ -470,6 +514,7 @@ Methods:
 - Permission matrix
 
 #### `TROUBLESHOOTING.md` (350+ líneas)
+
 - 10 problemas comunes
 - Soluciones detalladas
 - 10 optimizaciones
@@ -477,6 +522,7 @@ Methods:
 - Performance metrics
 
 #### `START_HERE.md` (150 líneas)
+
 - Ejecutivo de qué se creó
 - Cómo ejecutar
 - 3 opciones (teléfono, emulador, web)
@@ -486,22 +532,23 @@ Methods:
 
 ## 🔗 INTEGRACIONES EXTERNAS
 
-| Servicio | Archivo | Método | Estado |
-|----------|---------|--------|--------|
-| **Firebase Auth** | authService.ts | Email/Password | ✅ Activo |
-| **Firebase RTDB** | config/firebase.ts | REST API | ✅ Activo |
-| **Firebase Storage** | userService.ts | putBytes() | ✅ Listo |
-| **Supabase** | config/supabase.ts | REST API | ✅ Activo |
-| **Mercado Pago** | transactionService.ts | POST API | ✅ Ready |
-| **Image Picker** | EditProfileScreen.tsx | expo-image-picker | ✅ Listo |
-| **Document Picker** | DNIVerificationScreen.tsx | expo-document-picker | ✅ Listo |
-| **React Navigation** | AppNavigator.tsx | createNativeStackNavigator | ✅ Listo |
+| Servicio             | Archivo                   | Método                     | Estado    |
+| -------------------- | ------------------------- | -------------------------- | --------- |
+| **Firebase Auth**    | authService.ts            | Email/Password             | ✅ Activo |
+| **Firebase RTDB**    | config/firebase.ts        | REST API                   | ✅ Activo |
+| **Firebase Storage** | userService.ts            | putBytes()                 | ✅ Listo  |
+| **Supabase**         | config/supabase.ts        | REST API                   | ✅ Activo |
+| **Mercado Pago**     | transactionService.ts     | POST API                   | ✅ Ready  |
+| **Image Picker**     | EditProfileScreen.tsx     | expo-image-picker          | ✅ Listo  |
+| **Document Picker**  | DNIVerificationScreen.tsx | expo-document-picker       | ✅ Listo  |
+| **React Navigation** | AppNavigator.tsx          | createNativeStackNavigator | ✅ Listo  |
 
 ---
 
 ## 📌 CONVENCIONES USADAS
 
 ### Nomenclatura
+
 - **Screens**: PascalCase + "Screen" (e.g., `MatchesScreen.tsx`)
 - **Services**: camelCase + "Service" (e.g., `authService.ts`)
 - **Types**: PascalCase (e.g., `User`, `Match`)
@@ -509,6 +556,7 @@ Methods:
 - **Components**: PascalCase (e.g., `Card`, `Button`)
 
 ### Estructura de archivos
+
 ```typescript
 // 1. Imports
 import { ... } from 'react-native';
@@ -529,17 +577,19 @@ const styles = StyleSheet.create({ ... });
 ```
 
 ### Error handling
+
 ```typescript
 try {
   await operation();
 } catch (error: any) {
-  console.error('❌ Error:', error.message);
-  Alert.alert('Error', error.message);
+  console.error("❌ Error:", error.message);
+  Alert.alert("Error", error.message);
   throw error;
 }
 ```
 
 ### Async operations
+
 ```typescript
 const [loading, setLoading] = useState(false);
 

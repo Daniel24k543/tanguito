@@ -706,16 +706,16 @@ AUTHSTORE MATCH APPSTORE
 
 ## 🔐 MATRIZ DE PERMISOS
 
-| Feature | Sin DNI | Con DNI |
-|---------|---------|---------|
-| Matches | ⚠️ Limitado | ✅ Full |
-| Mensajes | ✅ Full | ✅ Full |
-| Sorteos | ❌ BLOQUEADO | ✅ Full |
-| Comunidades | ✅ Ver | ✅ Full |
-| Referidos | ❌ BLOQUEADO | ✅ Full |
-| Tienda | ✅ Ver | ✅ Full |
-| Monetizar | ❌ BLOQUEADO | ✅ Full |
-| Premium | ✅ Comprar | ✅ Full |
+| Feature     | Sin DNI      | Con DNI |
+| ----------- | ------------ | ------- |
+| Matches     | ⚠️ Limitado  | ✅ Full |
+| Mensajes    | ✅ Full      | ✅ Full |
+| Sorteos     | ❌ BLOQUEADO | ✅ Full |
+| Comunidades | ✅ Ver       | ✅ Full |
+| Referidos   | ❌ BLOQUEADO | ✅ Full |
+| Tienda      | ✅ Ver       | ✅ Full |
+| Monetizar   | ❌ BLOQUEADO | ✅ Full |
+| Premium     | ✅ Comprar   | ✅ Full |
 
 ---
 

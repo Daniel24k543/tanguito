@@ -44,6 +44,7 @@
 3. Terminas en 30-45 minutos con TODO funcionando
 
 **Resultado:** App lista para usuarios con:
+
 - ✅ Chat real-time
 - ✅ Sistema de racha
 - ✅ Admin panel completo
@@ -89,19 +90,21 @@
 ## 📱 FEATURES QUE YA FUNCIONAN
 
 ### Usuario Final
+
 ✅ **Chat Real-time** - Mensajes instantáneos con matches  
 ✅ **Sistema Racha** - Ganar monedas por actividad diaria  
 ✅ **Badges** - Coleccionar logros (🔥👑⚡️)  
-✅ **Términos Legales** - Aceptar términos y privacidad  
+✅ **Términos Legales** - Aceptar términos y privacidad
 
 ### Admin
+
 ✅ **Dashboard** - Ver todas las opciones  
 ✅ **Editar Premios** - Cambiar racha en vivo  
 ✅ **Gestionar Usuarios** - Ban/unban usuarios  
 ✅ **Moderación** - Ver reportes y sancionar  
 ✅ **Analytics** - Ver estadísticas en tiempo real  
 ✅ **Sorteos** - Crear y gestionar raffles  
-✅ **Documentos Legales** - Editar términos/privacidad  
+✅ **Documentos Legales** - Editar términos/privacidad
 
 ---
 
@@ -134,30 +137,35 @@
 
 ## 🔗 LINKS DIRECTOS
 
-| Documento | Duración | Propósito |
-|-----------|----------|-----------|
-| [RESUMEN_FASE2.md](RESUMEN_FASE2.md) | 10 min | Entender qué se hizo |
-| [INTEGRATION_CHECKLIST.md](INTEGRATION_CHECKLIST.md) | 30-45 min | **SEGUIR ESTO PASO A PASO** |
-| [INDEX.md](INDEX.md) | 15 min | Ver índice completo |
-| [INTEGRATION_GUIDE.ts](INTEGRATION_GUIDE.ts) | Referencia | Ejemplos de código |
+| Documento                                            | Duración   | Propósito                   |
+| ---------------------------------------------------- | ---------- | --------------------------- |
+| [RESUMEN_FASE2.md](RESUMEN_FASE2.md)                 | 10 min     | Entender qué se hizo        |
+| [INTEGRATION_CHECKLIST.md](INTEGRATION_CHECKLIST.md) | 30-45 min  | **SEGUIR ESTO PASO A PASO** |
+| [INDEX.md](INDEX.md)                                 | 15 min     | Ver índice completo         |
+| [INTEGRATION_GUIDE.ts](INTEGRATION_GUIDE.ts)         | Referencia | Ejemplos de código          |
 
 ---
 
 ## 🆘 NECESITO AYUDA
 
 ### De qué trata esto?
+
 → Lee [RESUMEN_FASE2.md](RESUMEN_FASE2.md)
 
 ### Cómo integro?
+
 → Abre [INTEGRATION_CHECKLIST.md](INTEGRATION_CHECKLIST.md) PASO 1
 
 ### No entiendo un paso?
+
 → Busca en [INTEGRATION_GUIDE.ts](INTEGRATION_GUIDE.ts)
 
 ### Qué archivo es qué?
+
 → Mira [INDEX.md](INDEX.md)
 
 ### Algo no funciona?
+
 → INTEGRATION_CHECKLIST.md al final tiene "Troubleshooting"
 
 ---

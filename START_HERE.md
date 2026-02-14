@@ -9,6 +9,7 @@ Se ha creado una **aplicación de citas completa y profesional** con todas las c
 ## 📱 QUÉ SE CREÓ
 
 ### 11 Pantallas funcionales:
+
 1. **Login** - Autenticación
 2. **Registro** - Crear cuenta
 3. **Verificación DNI** - Seguridad obligatoria
@@ -22,6 +23,7 @@ Se ha creado una **aplicación de citas completa y profesional** con todas las c
 11. **BONUS**: Historial de transacciones
 
 ### Características únicas:
+
 ✅ **Matches en tiempo real** - Efectos deslizables profesionales  
 ✅ **Sorteos** - Rueda giratoria con premios (cine, restaurante, cena)  
 ✅ **Comunidades** - Crear/monetizar grupos (máx 3)  
@@ -29,7 +31,7 @@ Se ha creado una **aplicación de citas completa y profesional** con todas las c
 ✅ **Referidos** - Programa con códigos personalizados  
 ✅ **Seguridad DNI** - Verfica identity contra fraudes  
 ✅ **Mercado Pago** - Integración lista para pagos reales  
-✅ **Supabase** - Backup de datos  
+✅ **Supabase** - Backup de datos
 
 ---
 
@@ -92,6 +94,7 @@ Contraseña: Test123456
 ## 📂 ESTRUCTURA DEL PROYECTO
 
 Todos los archivos están organizados en:
+
 ```
 c:\Users\magis\Pictures\Tanguito\
 ├── App.tsx
@@ -133,9 +136,10 @@ c:\Users\magis\Pictures\Tanguito\
 ✅ Validación de fraude  
 ✅ Rate limiting  
 ✅ Límites de transacción  
-✅ Encriptación auth  
+✅ Encriptación auth
 
 ### Bloqueos por DNI:
+
 - ❌ Sin DNI: NO sorteos, NO referidos, NO monetización
 - ✅ Sin DNI: SÍ matches (limitado)
 - ✅ Con DNI: TODO desbloqueado
@@ -145,6 +149,7 @@ c:\Users\magis\Pictures\Tanguito\
 ## 💰 SISTEMA DE MONEDAS
 
 ### Paquetes de compra:
+
 - 50 monedas - $4.99
 - 150 monedas - $9.99 (descuento 10%)
 - 350 monedas - $19.99
@@ -152,11 +157,13 @@ c:\Users\magis\Pictures\Tanguito\
 - 2000 monedas - $79.99 (descuento 25%)
 
 ### Suscripciones:
+
 - Basic: $4.99/mes → 50 monedas
 - Plus: $9.99/mes → 150 monedas + VIP
 - Premium: $19.99/mes → 500 monedas + Monetizar
 
 ### Ganar monedas:
+
 - Referir amigo: +100 monedas
 - Amigo registra: +50 monedas
 - Login diario: +2 monedas
@@ -181,6 +188,7 @@ transactions/{id}       → Transacciones
 ## 🎮 FUNCIONALIDADES POR PANTALLA
 
 ### ❤️ MATCHES
+
 - Descubre perfiles con swipe
 - Like/Pass con botones
 - Efectos de animación
@@ -188,6 +196,7 @@ transactions/{id}       → Transacciones
 - Texto "¡MATCH!" al emparejar
 
 ### 🎁 SORTEOS
+
 - Ver sorteos activos
 - Participar con 10 monedas
 - Rueda giratoria (spinning)
@@ -195,6 +204,7 @@ transactions/{id}       → Transacciones
 - Historial personal
 
 ### 👥 COMUNIDADES
+
 - Ver mis grupos (máx 3)
 - Explorar grupos disponibles
 - Unirse a grupos
@@ -202,6 +212,7 @@ transactions/{id}       → Transacciones
 - Info de miembros
 
 ### 🪙 TIENDA
+
 - Comprar paquetes de monedas
 - Ver saldo actual
 - Planes de suscripción
@@ -209,6 +220,7 @@ transactions/{id}       → Transacciones
 - Historial de compras
 
 ### 🔗 REFERIDOS
+
 - Mi código personal
 - Copiar/compartir enlace
 - WhatsApp directo
@@ -216,6 +228,7 @@ transactions/{id}       → Transacciones
 - Bonus ganado
 
 ### ⚙️ AJUSTES
+
 - Editar perfil
 - Cambiar contraseña
 - Notificaciones ON/OFF
@@ -231,17 +244,20 @@ transactions/{id}       → Transacciones
 ## 🔗 INTEGRACIONES
 
 ### ✅ Firebase
+
 - Autenticación (Email/Password)
 - Base de datos tiempo real
 - Storage para fotos
 - **YA CONECTADO** - Listo para usar
 
 ### ✅ Supabase
+
 - Backup de usuarios
 - Backup de transacciones
 - **YA CONECTADO** - Listo para usar
 
 ### ⚠️ Mercado Pago
+
 - Estructura implementada
 - Necesita webhook real
 - Claves de test ya en proyecto
@@ -254,7 +270,7 @@ transactions/{id}       → Transacciones
 ✅ Android (5.0+)  
 ✅ iOS (12.0+)  
 ✅ Web (Chrome, Firefox, Safari)  
-✅ Responsive (todos los tamaños)  
+✅ Responsive (todos los tamaños)
 
 ---
 
@@ -345,18 +361,18 @@ Si algo no funciona:
 
 ## 🎉 RESUMEN FINAL
 
-| Aspecto | Estado |
-|---------|--------|
-| Pantallas | ✅ 11 de 11 |
-| Seguridad | ✅ DNI + Bloqueos |
-| Matches | ✅ Con efectos |
-| Sorteos | ✅ Con rueda |
-| Comunidades | ✅ Monetizable |
-| Tienda | ✅ MP lista |
-| Referidos | ✅ Funcionando |
+| Aspecto       | Estado                 |
+| ------------- | ---------------------- |
+| Pantallas     | ✅ 11 de 11            |
+| Seguridad     | ✅ DNI + Bloqueos      |
+| Matches       | ✅ Con efectos         |
+| Sorteos       | ✅ Con rueda           |
+| Comunidades   | ✅ Monetizable         |
+| Tienda        | ✅ MP lista            |
+| Referidos     | ✅ Funcionando         |
 | Base de datos | ✅ Firebase + Supabase |
-| Documentación | ✅ Completa |
-| Build | ✅ Ready Expo |
+| Documentación | ✅ Completa            |
+| Build         | ✅ Ready Expo          |
 
 ---
 
@@ -365,6 +381,7 @@ Si algo no funciona:
 **LEE**: `/QUICK_START.md`
 
 Allí encontrarás:
+
 - Instalación paso a paso
 - Cómo ejecutar
 - Cómo crear APK

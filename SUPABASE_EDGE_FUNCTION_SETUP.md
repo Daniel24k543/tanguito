@@ -15,7 +15,8 @@
    Error exit code 1
 ```
 
-**Causa:** 
+**Causa:**
+
 - Supabase CLI no esta instalado correctamente
 - No hay autenticación configurada
 
@@ -24,6 +25,7 @@
 ## ✅ PASOS CORRECTOS (En orden)
 
 ### Paso 1: Instalar Supabase CLI (Global)
+
 ```bash
 # En PowerShell (como administrador)
 npm install -g @supabase/supabase-cli
@@ -33,6 +35,7 @@ supabase --version
 ```
 
 ### Paso 2: Autenticarse con Supabase
+
 ```bash
 supabase login
 ```
@@ -41,6 +44,7 @@ Te abrirá un navegador para autenticarte en Supabase
 Copia el access token y pégalo en terminal
 
 ### Paso 3: Conectar tu proyecto
+
 ```bash
 # En la raíz de tu proyecto (C:\Users\magis\Pictures\Tanguito)
 supabase link --project-ref tu_project_ref
@@ -51,27 +55,32 @@ supabase link --project-ref tu_project_ref
 ```
 
 ### Paso 4: Setear el secret (MP_ACCESS_TOKEN)
+
 ```bash
 supabase secrets set MP_ACCESS_TOKEN=bdb6df2754ccb3d9f83e489cb14b076368b0d676148632ac55b7c6abb0711899
 ```
 
 **Verificar que se guardó:**
+
 ```bash
 supabase secrets list
 ```
 
 Deberías ver:
+
 ```
 NAME                 VALUE
 MP_ACCESS_TOKEN      bdb6df2...7899
 ```
 
 ### Paso 5: Deploy de la función
+
 ```bash
 supabase functions deploy mercadopago-webhook --no-verify-jwt
 ```
 
 **Éxito esperado:**
+
 ```
 ✅ Function deployed successfully
 📍 URL: https://tuproyecto.supabase.co/functions/v1/mercadopago-webhook
@@ -94,6 +103,7 @@ MERCADOPAGO_ACCESS_TOKEN=bdb6df2754ccb3d9f83e489cb14b076368b0d676148632ac55b7c6a
 ## 🧪 TESTING LA FUNCIÓN
 
 ### Test local (antes de deploy)
+
 ```bash
 supabase functions serve
 
@@ -111,6 +121,7 @@ curl -X POST http://localhost:54321/functions/v1/mercadopago-webhook \
 ```
 
 ### Test en producción (después de deploy)
+
 ```bash
 # Obtener la URL de tu función
 supabase functions list
@@ -136,6 +147,7 @@ supabase functions list
 ## 🐛 TROUBLESHOOTING
 
 ### "Command not found: supabase"
+
 ```bash
 # Solución
 npm install -g @supabase/supabase-cli
@@ -144,6 +156,7 @@ supabase --version
 ```
 
 ### "Not authenticated"
+
 ```bash
 # Solución
 supabase login
@@ -151,6 +164,7 @@ supabase login
 ```
 
 ### "Project not found"
+
 ```bash
 # Solución - Verificar project ref
 supabase projects list
@@ -159,6 +173,7 @@ supabase link --project-ref YOUR_PROJECT_REF
 ```
 
 ### "Invalid MP_ACCESS_TOKEN format"
+
 ```bash
 # Solución - Verificar token
 supabase secrets list
@@ -167,6 +182,7 @@ supabase secrets set MP_ACCESS_TOKEN=tu_token_aqui
 ```
 
 ### "Function not deployed"
+
 ```bash
 # Solución - Verificar estructura
 # Debe existir:
@@ -185,22 +201,26 @@ supabase functions deploy mercadopago-webhook --no-verify-jwt
 ## 📱 INTEGRACIÓN CON MERCADO PAGO
 
 ### 1. Obtener tu Access Token
+
 - Ir a: https://www.mercadopago.com/mla/account/credentials
 - Copiar: "Access Token" (producción)
 - Es el token que usaste arriba
 
 ### 2. Configurar webhook en MP
+
 - Dashboard → Settings → Webhooks
 - URL: `https://tuproyecto.supabase.co/functions/v1/mercadopago-webhook`
-- Eventos: 
+- Eventos:
   - payment.created
   - payment.updated
   - payment.approved
 
 ### 3. Verificar recepción
+
 - En Supabase SQL Editor:
+
 ```sql
-SELECT * FROM notifications_logs 
+SELECT * FROM notifications_logs
 WHERE campaign_name = 'mercado_pago_payment'
 ORDER BY created_at DESC
 LIMIT 10;
@@ -215,6 +235,7 @@ Deberías ver los webhooks llegando en tiempo real ✅
 La Edge Function `mercadopago-webhook` procesa:
 
 1. **Recibe webhook de Mercado Pago**
+
    ```json
    {
      "type": "payment.updated",
@@ -228,13 +249,11 @@ La Edge Function `mercadopago-webhook` procesa:
    - external_reference: "userId|planId|timestamp"
 
 3. **Según el estado:**
-   - ✅ APPROVED: 
+   - ✅ APPROVED:
      - Activa premium para el usuario
      - Agrega coins (según plan)
      - Registra en notificaciones_logs
-   
    - ⏳ PENDING: Registra y espera confirmación
-   
    - ❌ REJECTED/CANCELLED: Registra el fallo
 
 4. **Retorna respuesta:**

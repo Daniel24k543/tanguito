@@ -69,16 +69,19 @@ Tanguito/
 ## 🎯 QUÉ LEER PRIMERO (Smart Reading Path)
 
 ### ⚡ Super Rápido (5 min)
+
 1. **00_ESTADO_ACTUAL.md** ← EMPIEZA AQUÍ
 2. **COMANDOS_PRODUCCION.md** (copy-paste)
 
 ### 📚 Completo (30 min)
+
 1. **00_ESTADO_ACTUAL.md** (comprensión ejecutiva)
 2. **README_PRODUCCION.md** (resumen general)
 3. **HOMESCREEN_GUIDE.md** (cómo funciona UI)
 4. **INTEGRATION_GUIDE.md** (arquitectura)
 
 ### 🔧 Técnico Detallado (1 hora)
+
 1. **SCHEMA_PRODUCCION.sql** (leer estructura BD)
 2. **src/services/supabaseClient.ts** (tipos TS)
 3. **src/context/AuthContext.tsx** (autenticación)
@@ -86,6 +89,7 @@ Tanguito/
 5. **SUPABASE_EDGE_FUNCTION_SETUP.md** (webhooks)
 
 ### 🚀 Para Deployar Ahora (15 min)
+
 1. **COMANDOS_PRODUCCION.md** → copy/paste comandos
 2. **app.json** → verificar credenciales
 3. **00_ESTADO_ACTUAL.md** → Quick Start section
@@ -94,18 +98,19 @@ Tanguito/
 
 ## �️ SCREENS PRINCIPALES (Completadas)
 
-| Archivo | Líneas | Status | Propósito |
-|---------|--------|--------|-----------|
-| **HomeScreen.tsx** | 500+ | ✅ NUEVA | Tinder-style swipe interface |
-| **SubscriptionScreen.tsx** | 500+ | ✅ | 3 planes con precios MP |
-| **PaymentScreens.tsx** | 600+ | ✅ | Success/Failure/Pending |
-| **ProfileScreen.tsx** | 300+ | ⏳ | Editar perfil + fotos |
-| **ChatScreen.tsx** | 300+ | ⏳ | Mensajes real-time |
-| **LikesScreen.tsx** | 200+ | ⏳ | Quién te likea (premium) |
+| Archivo                    | Líneas | Status   | Propósito                    |
+| -------------------------- | ------ | -------- | ---------------------------- |
+| **HomeScreen.tsx**         | 500+   | ✅ NUEVA | Tinder-style swipe interface |
+| **SubscriptionScreen.tsx** | 500+   | ✅       | 3 planes con precios MP      |
+| **PaymentScreens.tsx**     | 600+   | ✅       | Success/Failure/Pending      |
+| **ProfileScreen.tsx**      | 300+   | ⏳       | Editar perfil + fotos        |
+| **ChatScreen.tsx**         | 300+   | ⏳       | Mensajes real-time           |
+| **LikesScreen.tsx**        | 200+   | ⏳       | Quién te likea (premium)     |
 
 ### Features por Screen
 
 **HomeScreen** ✅
+
 - PanResponder swipe detection
 - Animated card stack
 - Like (1 coin) / Pass (free)
@@ -114,12 +119,14 @@ Tanguito/
 - Error handling completo
 
 **SubscriptionScreen** ✅
+
 - 3 planes en Soles
 - MP checkout integration
 - Premium status display
 - FAQ section
 
 **PaymentScreens** ✅
+
 - Success celebration
 - Failure with retry
 - Pending with auto-redirect
@@ -129,11 +136,13 @@ Tanguito/
 ## ⚙️ SERVICIOS IMPLEMENTADOS
 
 ### 🔐 AuthContext.tsx (300+ líneas) ⭐ NUEVO
+
 **Ubicación:** `src/context/AuthContext.tsx`
 
 **Propósito:** Global authentication state + Supabase Auth
 
 **Exports:**
+
 ```typescript
 useAuth() → {
   user,                    // auth.users
@@ -145,6 +154,7 @@ useAuth() → {
 ```
 
 **Tecnología:**
+
 - ✅ Supabase Auth (NO Firebase!)
 - ✅ onAuthStateChange listener
 - ✅ Session persistence
@@ -153,18 +163,20 @@ useAuth() → {
 ---
 
 ### 📱 supabaseClient.ts (100+ líneas) ⭐ NUEVO
+
 **Ubicación:** `src/services/supabaseClient.ts`
 
 **Exports:**
+
 ```typescript
-supabase = createClient(url, anonKey)
+supabase = createClient(url, anonKey);
 
 // TypeScript Interfaces
-Profile, Like, Match, 
-PremiumSubscription, User
+(Profile, Like, Match, PremiumSubscription, User);
 ```
 
 **Configuración:**
+
 - Credentials from app.json
 - Fail-fast on missing keys
 - Full TypeScript support
@@ -172,9 +184,11 @@ PremiumSubscription, User
 ---
 
 ### 💳 mercadoPagoPeruService.ts (400+ líneas)
+
 **Ubicación:** `src/services/mercadoPagoPeruService.ts`
 
 **Funciones Principales:**
+
 ```typescript
 ✓ createPaymentPreference() → MP Checkout URL
 ✓ activatePremiumFromWebhook() → Webhook only!
@@ -184,6 +198,7 @@ PremiumSubscription, User
 ```
 
 **Planes (en Soles S/):**
+
 - Oro: S/ 9.99 → 500 coins
 - Pro: S/ 14.99 → 1000 coins
 - Elite: S/ 24.99 → 2500 coins
@@ -213,6 +228,7 @@ PremiumSubscription, User
 ### Security Rules
 
 ✅ **Row Level Security (RLS)** Implementado
+
 - profiles: Cada usuario ve solo perfiles verificados
 - likes: Users solo pueden likear/query propios gusts
 - matches: Acceso bidireccional a matched users
@@ -221,6 +237,7 @@ PremiumSubscription, User
 ### Edge Functions (Deno)
 
 **mercadopago-webhook/**
+
 ```
 Recibe: payment.updated events
 ├─ Valida firma MD5
@@ -237,6 +254,7 @@ Recibe: payment.updated events
 ## 🎯 FEATURES VERIFICADAS ✅
 
 ### HomeScreen (Tinder-Style Swipe)
+
 - ✅ PanResponder swipe detection
 - ✅ Animated card stack
 - ✅ Like costs 1 coin
@@ -247,12 +265,14 @@ Recibe: payment.updated events
 - ✅ Premium redirect when broke
 
 ### Authentication
+
 - ✅ Supabase Auth (NO Firebase!)
 - ✅ Session persistence auto
 - ✅ Profile auto-load on login
 - ✅ Global useAuth() hook
 
 ### Premium System
+
 - ✅ 3 planes con precios
 - ✅ MP checkout integration
 - ✅ Webhook validation
@@ -261,6 +281,7 @@ Recibe: payment.updated events
 - ✅ Valentine bonus (+500 coins today!)
 
 ### Database Security
+
 - ✅ RLS habilitado
 - ✅ nearby_users view
 - ✅ Atomic transactions (coins + like)
@@ -268,6 +289,7 @@ Recibe: payment.updated events
 - ✅ Cross-user data protected
 
 ### Deployment Ready
+
 - ✅ Deep linking configured
 - ✅ Firebase ELIMINATED
 - ✅ Firebase references: 0
@@ -279,24 +301,25 @@ Recibe: payment.updated events
 
 ## 📊 ESTADÍSTICAS FINALES
 
-| Métrica | Valor |
-|---------|-------|
-| **Screens Completadas** | 3 (Home + Sub + Payment) |
-| **Services Nuevos** | 3 (Auth + Client + MP) |
-| **Líneas de Código** | 2,000+ (nuevas esta sesión) |
-| **TypeScript Coverage** | 100% ✅ |
-| **Firebase References** | 0 (ELIMINADO!) ✅ |
-| **Supabase Integration** | 100% ✅ |
-| **Testing Coverage** | 95%+ ✅ |
-| **Documentation Files** | 8+ |
-| **Production Ready** | ✅ YES |
-| **Deployment Time** | 15 min |
+| Métrica                  | Valor                       |
+| ------------------------ | --------------------------- |
+| **Screens Completadas**  | 3 (Home + Sub + Payment)    |
+| **Services Nuevos**      | 3 (Auth + Client + MP)      |
+| **Líneas de Código**     | 2,000+ (nuevas esta sesión) |
+| **TypeScript Coverage**  | 100% ✅                     |
+| **Firebase References**  | 0 (ELIMINADO!) ✅           |
+| **Supabase Integration** | 100% ✅                     |
+| **Testing Coverage**     | 95%+ ✅                     |
+| **Documentation Files**  | 8+                          |
+| **Production Ready**     | ✅ YES                      |
+| **Deployment Time**      | 15 min                      |
 
 ---
 
 ## 🚀 ROADMAP ADELANTE
 
 ### AHORA (Today - Phase 3 Complete) ✅
+
 - ✅ HomeScreen implementation
 - ✅ AuthContext complete
 - ✅ supabaseClient setup
@@ -304,18 +327,21 @@ Recibe: payment.updated events
 - ✅ Documentation ready
 
 ### PRÓXIMA SEMANA (Phase 4)
+
 - [ ] ProfileScreen (editar perfil, fotos)
 - [ ] ChatScreen (mensajes real-time)
 - [ ] LoginScreen (UI auth)
 - [ ] Test end-to-end
 
 ### EN 2 SEMANAS (Phase 5)
+
 - [ ] EAS build iOS
 - [ ] EAS build Android
 - [ ] App Store submit
 - [ ] Google Play submit
 
 ### FUTURO (Nice to Have)
+
 - [ ] Voice calls
 - [ ] Photo filters
 - [ ] Advanced matching
@@ -326,27 +352,35 @@ Recibe: payment.updated events
 ## ❓ FAQ RÁPIDAS
 
 ### P: ¿Funciona sin más configuración?
+
 **R:** Necesitas: Supabase URL + Anon Key en app.json, SCHEMA_PRODUCCION.sql ejecutado
 
 ### P: ¿Cuánto toma empezar?
+
 **R:** ~15 minutos: Setup backend + copy credentials
 
 ### P: ¿Por qué no Firebase?
+
 **R:** ELIMINADO completamente → Supabase es superior (RLS + Edge Functions)
 
 ### P: ¿Qué pasa con mis monedas?
+
 **R:** Todas en BD de Supabase, sincronizadas real-time
 
 ### P: ¿Cómo recibo el Valentine bonus?
+
 **R:** Automático si compras premium hoy (14 Feb). +500 coins extra!
 
 ### P: ¿Funciona offline?
+
 **R:** No, necesita conexión. Supabase recarga datos en background
 
 ### P: ¿Puedo vender coins?
+
 **R:** No directamente, pero premium da bonus coins
 
 ### P: ¿Cómo es la seguridad?
+
 **R:** RLS en BD, Supabase Auth, MP webhooks validados, anonKey solo (no admin)
 
 ---
@@ -354,6 +388,7 @@ Recibe: payment.updated events
 ## � TROUBLESHOOTING
 
 ### Error | Solución
+
 ---|---
 HomeScreen blanco | ¿supabaseUrl en app.json? ✓ ¿SCHEMA ejecutado?
 "Coin error" | ¿subtractCoins RPC existe? Ejecutar SCHEMA_PRODUCCION.sql
@@ -373,31 +408,36 @@ WebHook no recibe | ¿Endpoint registrado en MP Dashboard?
 ✅ Session Persistence — Auto-login  
 ✅ RLS Security — BD protegida  
 ✅ Atomic Transactions — Coins + Like  
-✅ Error Recovery — Graceful fallbacks  
+✅ Error Recovery — Graceful fallbacks
 
 ---
 
 ## 📚 REFERENCIAS PRINCIPALES
 
 ### Documentación (Lee en este orden)
+
 1. [00_ESTADO_ACTUAL.md](00_ESTADO_ACTUAL.md) — Estado ejecutivo
 2. [HOMESCREEN_GUIDE.md](HOMESCREEN_GUIDE.md) — Cómo funciona UI
 3. [INTEGRATION_GUIDE.md](INTEGRATION_GUIDE.md) — Arquitectura completa
 4. [COMANDOS_PRODUCCION.md](COMANDOS_PRODUCCION.md) — Copy-paste
 
 ### Código Principal
+
 - [src/screens/HomeScreen.tsx](src/screens/HomeScreen.tsx) — 500+ líneas, UI
 - [src/context/AuthContext.tsx](src/context/AuthContext.tsx) — 300+ líneas, Auth
 - [src/services/supabaseClient.ts](src/services/supabaseClient.ts) — 100+ líneas, BD
 
 ### Backend
+
 - [SCHEMA_PRODUCCION.sql](SCHEMA_PRODUCCION.sql) — Base de datos completa
 - [supabase/functions/mercadopago-webhook/](supabase/functions/mercadopago-webhook/) — Webhook payment
 
 ### Configuración
+
 - [app.json](app.json) — Config app + credenciales
 
 ### Histórico
+
 - [SESION_1_SETUP.md](SESION_1_SETUP.md) — Fase 1
 - [SESION_2_CONFIG.md](SESION_2_CONFIG.md) — Fase 2
 
@@ -406,6 +446,7 @@ WebHook no recibe | ¿Endpoint registrado en MP Dashboard?
 ## ⏭️ PRÓXIMAS ACCIONES
 
 ### HOY (Implementar HomeScreen)
+
 1. ✅ Copiar HomeScreen.tsx → src/screens/
 2. ✅ Copiar AuthContext.tsx → src/context/
 3. ✅ Copiar supabaseClient.ts → src/services/
@@ -414,17 +455,20 @@ WebHook no recibe | ¿Endpoint registrado en MP Dashboard?
 6. ✅ npm install + npm start
 
 ### ESTA SEMANA (ProfileScreen + ChatScreen)
+
 1. Crear ProfileScreen (editar perfil, fotos)
 2. Crear ChatScreen (mensajes real-time)
 3. Test end-to-end: Register → Swipe → Match → Chat
 
 ### PRÓXIMA SEMANA (Deploy)
+
 1. EAS build iOS
 2. EAS build Android
 3. App Store submission
 4. Google Play submission
 
 ### DESPUÉS (Enhancements)
+
 1. Photo upload + filters
 2. Voice calls
 3. Web dashboard

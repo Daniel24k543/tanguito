@@ -92,12 +92,12 @@ Write-Host "🔍 Verificando package.json..." -ForegroundColor Cyan
 
 if (Test-Path "package.json") {
     $packageJson = Get-Content "package.json" | ConvertFrom-Json
-    
+
     Write-Host "Nombre: $($packageJson.name)" -ForegroundColor Green
     Write-Host "Versión: $($packageJson.version)" -ForegroundColor Green
-    
+
     $criticalDeps = @("react-native", "firebase", "zustand", "@react-navigation/native")
-    
+
     foreach ($dep in $criticalDeps) {
         if ($packageJson.dependencies.PSObject.Properties.Name -contains $dep) {
             Write-Host "✅ $dep" -ForegroundColor Green
@@ -238,6 +238,7 @@ expo start
 ## 🐛 SI NO FUNCIONA
 
 ### Error: "Module not found"
+
 ```bash
 # Reinstala críticamente:
 npm cache clean --force
@@ -250,6 +251,7 @@ expo start --clear
 ```
 
 ### Error: "Can't find firebase..."
+
 ```bash
 # Reinstala Firebase específicamente:
 npm install --save firebase@9.23.0
@@ -259,6 +261,7 @@ import { initializeApp } from 'firebase/app';
 ```
 
 ### Error: "Red screen of death"
+
 ```bash
 # Revisa que app.json tenga keys válidas:
 cat app.json | grep firebase
@@ -267,6 +270,7 @@ cat app.json | grep firebase
 ```
 
 ### La app abre pero crashea al tocar botón
+
 ```bash
 # En terminal donde corre expo, verás el error exacto
 # Búscalo arriba en TROUBLESHOOTING.md
@@ -279,17 +283,17 @@ cat app.json | grep firebase
 ```markdown
 ## Antes de compartir la app:
 
-✅ Archivos:       npm run files-check (arriba)
-✅ TypeScript:     npx tsc --noEmit     (sin errores)
-✅ Instancias:     npm ls firebase      (mostrará versión)
-✅ Expo:           expo --version       (v48+)
-✅ Node:           node --version       (v18+)
-✅ Login:          Funciona con test@...
-✅ Navegación:     Puedo navegar 6 tabs
-✅ Sin crashes:    Presiono todo, nada se cae
-✅ Documentación:  Leí START_HERE.md
-✅ Builds:         Entiendo cómo hacer APK
-✅ Debug:          Sé leer los logs en terminal
+✅ Archivos: npm run files-check (arriba)
+✅ TypeScript: npx tsc --noEmit (sin errores)
+✅ Instancias: npm ls firebase (mostrará versión)
+✅ Expo: expo --version (v48+)
+✅ Node: node --version (v18+)
+✅ Login: Funciona con test@...
+✅ Navegación: Puedo navegar 6 tabs
+✅ Sin crashes: Presiono todo, nada se cae
+✅ Documentación: Leí START_HERE.md
+✅ Builds: Entiendo cómo hacer APK
+✅ Debug: Sé leer los logs en terminal
 ```
 
 ---
@@ -359,16 +363,16 @@ expo start --android
 
 ## 🆘 SOPORTE RÁPIDO
 
-| Problema | Solución |
-|----------|----------|
-| App no abre | `expo start --clear` |
-| No conecta | Misma WiFi + `expo start --tunnel` |
-| Module not found | `npm install` |
-| Firebase error | Verifica keys en app.json |
-| Tipo error | `npx tsc --noEmit` |
-| Crashea random | Ver logs en terminal |
-| Muy lento | Reduce tamaño imágenes |
-| APK no instala | Borra app anterior primero |
+| Problema         | Solución                           |
+| ---------------- | ---------------------------------- |
+| App no abre      | `expo start --clear`               |
+| No conecta       | Misma WiFi + `expo start --tunnel` |
+| Module not found | `npm install`                      |
+| Firebase error   | Verifica keys en app.json          |
+| Tipo error       | `npx tsc --noEmit`                 |
+| Crashea random   | Ver logs en terminal               |
+| Muy lento        | Reduce tamaño imágenes             |
+| APK no instala   | Borra app anterior primero         |
 
 ---
 

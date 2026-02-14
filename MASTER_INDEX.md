@@ -3,6 +3,7 @@
 ## 🎯 Lee esto primero
 
 Tu proyecto completo está en:
+
 ```
 c:\Users\magis\Pictures\Tanguito\
 ```
@@ -12,27 +13,33 @@ c:\Users\magis\Pictures\Tanguito\
 ## 📚 GUÍAS DE INICIO RÁPIDO
 
 ### 1️⃣ **START_HERE.md** ← 🌟 EMPIEZA AQUÍ
+
 **Qué leer:** Primero  
 **Tiempo:** 3 minutos  
 **Contiene:**
+
 - Qué se creó (resumen ejecutivo)
 - Cómo ejecutar ahora
 - Usuarios de prueba
 - Estructura del proyecto
 
 ### 2️⃣ **QUICK_START.md**
+
 **Qué leer:** Segundo  
 **Tiempo:** 5 minutos  
 **Contiene:**
+
 - Install paso a paso
 - 3 formas de ejecutar (teléfono, emulador, web)
 - Crear APK
 - Troubleshooting rápido
 
 ### 3️⃣ **RESUMEN_COMPLETADO.md**
+
 **Qué leer:** Si quieres ver todo hecho  
 **Tiempo:** 10 minutos  
 **Contiene:**
+
 - 11 pantallas (✅ todas listas)
 - 7 servicios (✅ todos funcionales)
 - Arquitectura completa
@@ -43,18 +50,22 @@ c:\Users\magis\Pictures\Tanguito\
 ## 🗺️ MAPAS Y REFERENCIA
 
 ### 4️⃣ **NAVIGATION_MAP.md**
+
 **Qué:** Mapa visual de la app  
 **Para:** Entender flujo de pantallas  
 **Contiene:**
+
 - ASCII art de cada pantalla
 - Flujo de datos
 - Ciclo de vida del usuario
 - Matriz de permisos
 
 ### 5️⃣ **FILES_INVENTORY.md**
+
 **Qué:** Lista completa de archivos  
 **Para:** Saber qué hay en cada carpeta  
 **Contiene:**
+
 - Árbol de carpetas
 - Descripción de cada archivo
 - Estadísticas de código
@@ -65,18 +76,22 @@ c:\Users\magis\Pictures\Tanguito\
 ## 🔧 SOLUCIÓN DE PROBLEMAS
 
 ### 6️⃣ **TROUBLESHOOTING.md**
+
 **Qué:** Soluciones para problemas comunes  
 **Para:** Cuando algo falla  
 **Contiene:**
+
 - 10 problemas + soluciones
 - 10 optimizaciones
 - Métricas a vigilar
 - Checklist pre-producción
 
 ### 7️⃣ **VERIFICATION_CHECKLIST.md**
+
 **Qué:** Verificador de instalación  
 **Para:** Confirmar que todo está listo  
 **Contiene:**
+
 - Script PowerShell de verificación
 - Test de funcionalidad básica
 - Lista de verificación final
@@ -87,9 +102,11 @@ c:\Users\magis\Pictures\Tanguito\
 ## 📖 DOCUMENTACIÓN TÉCNICA
 
 ### 8️⃣ **README.md**
+
 **Qué:** Documentación completa  
 **Para:** Referencia técnica  
 **Contiene:**
+
 - Descripción completa
 - Features
 - Installation (largo)
@@ -98,9 +115,11 @@ c:\Users\magis\Pictures\Tanguito\
 - Troubleshooting detallado
 
 ### 9️⃣ **RESUMEN_FINAL.md** (original)
+
 **Qué:** Resumen ejecutivo técnico  
 **Para:** Overview del proyecto  
 **Contiene:**
+
 - Stack de tecnologías
 - Features implementadas
 - Database structure
@@ -111,8 +130,10 @@ c:\Users\magis\Pictures\Tanguito\
 ## 🔑 CONFIGURACIÓN
 
 ### 📄 **package.json**
+
 **Qué:** Lista de dependencias  
-**Importancia:** 🔴 CRÍTICO  
+**Importancia:** 🔴 CRÍTICO
+
 ```json
 - react-native (framework móvil)
 - firebase (database + auth)
@@ -123,8 +144,10 @@ c:\Users\magis\Pictures\Tanguito\
 ```
 
 ### 📄 **app.json**
+
 **Qué:** Configuración Expo  
-**Importancia:** 🔴 CRÍTICO  
+**Importancia:** 🔴 CRÍTICO
+
 ```json
 - Firebase keys embebidas
 - Supabase keys embebidas
@@ -135,18 +158,22 @@ c:\Users\magis\Pictures\Tanguito\
 ```
 
 ### 📄 **tsconfig.json**
+
 **Qué:** Configuración TypeScript  
 **Importancia:** 🟢 Necesario
 
 ### 📄 **eas.json**
+
 **Qué:** Configuración EAS Builds  
 **Importancia:** 🟢 Para APK
 
 ### 📄 **.gitignore**
+
 **Qué:** Ignorar en Git  
 **Importancia:** 🟡 Recomendado
 
 ### 📄 **.env.example**
+
 **Qué:** Variables de entorno (plantilla)  
 **Importancia:** 🟡 Para producción
 
@@ -157,20 +184,24 @@ c:\Users\magis\Pictures\Tanguito\
 ### ⚙️ Configuración (`src/config/`)
 
 #### `firebase.ts` (35 líneas)
+
 ```typescript
-initializeApp(firebaseConfig)
-getDatabase(app)
-getAuth(app)
-getStorage(app)
-enablePersistence()
-onAuthStateChanged()
+initializeApp(firebaseConfig);
+getDatabase(app);
+getAuth(app);
+getStorage(app);
+enablePersistence();
+onAuthStateChanged();
 ```
+
 **Qué hace:** Inicializa Firebase con tus keys
 
 #### `supabase.ts` (25 líneas)
+
 ```typescript
-createClient(URL, KEY)
+createClient(URL, KEY);
 ```
+
 **Qué hace:** Inicializa Supabase como backup DB
 
 ---
@@ -178,16 +209,19 @@ createClient(URL, KEY)
 ### 🏷️ Tipos (`src/types/`)
 
 #### `index.ts` (180 líneas)
+
 **Define interfaces TypeScript:**
+
 ```typescript
-interface User { }
-interface Match { }
-interface Message { }
-interface Sorteo { }
-interface Grupo { }
-interface Moneda { }
-interface Transaction { }
+interface User {}
+interface Match {}
+interface Message {}
+interface Sorteo {}
+interface Grupo {}
+interface Moneda {}
+interface Transaction {}
 ```
+
 **Qué hace:** Define tipos para toda la app
 
 ---
@@ -195,28 +229,34 @@ interface Transaction { }
 ### 📦 Estado Global (`src/store/`)
 
 #### `authStore.ts` (40 líneas)
+
 ```typescript
-user: User | null
-isLoading: boolean
-setUser(), setLoading(), logout()
+user: User | null;
+isLoading: boolean;
+(setUser(), setLoading(), logout());
 ```
+
 **Qué hace:** Maneja auth en toda la app
 
 #### `matchStore.ts` (50 líneas)
+
 ```typescript
 matches: Match[]
 currentMatch: Match | null
 setMatches(), setCurrentMatch(), addMatch()
 ```
+
 **Qué hace:** Maneja matches actuales
 
 #### `appStore.ts` (60 líneas)
+
 ```typescript
 sorteos: Sorteo[]
 grupos: Grupo[]
 userGroups: Grupo[]
 setSorteos(), setGrupos(), etc.
 ```
+
 **Qué hace:** Maneja estado global de datos
 
 ---
@@ -224,7 +264,9 @@ setSorteos(), setGrupos(), etc.
 ### 🔐 Servicios (`src/services/`)
 
 #### `authService.ts` (120 líneas)
+
 **Funciones de autenticación:**
+
 - `register()` - Crear usuario
 - `login()` - Ingresar
 - `logout()` - Salir
@@ -233,7 +275,9 @@ setSorteos(), setGrupos(), etc.
 - `generateReferralCode()` - Código único
 
 #### `userService.ts` (140 líneas)
+
 **Funciones de usuario:**
+
 - `verifyDNI()` - Verificar identidad
 - `updateProfile()` - Cambiar datos
 - `addCoins()` - Sumar monedas
@@ -242,7 +286,9 @@ setSorteos(), setGrupos(), etc.
 - `increaseReferralCount()` - Contar invitados
 
 #### `matchService.ts` (150 líneas)
+
 **Funciones de matches:**
+
 - `createMatch()` - Emparejar usuarios
 - `getUserMatches()` - Ver matches
 - `sendMessage()` - Enviar mensaje
@@ -251,7 +297,9 @@ setSorteos(), setGrupos(), etc.
 - `unmatchUser()` - Desemparejar
 
 #### `sorteoService.ts` (130 líneas)
+
 **Funciones de sorteos:**
+
 - `createSorteo()` - Crear raffle
 - `getAllSorteos()` - Ver todos
 - `joinSorteo()` - Participar (10 monedas)
@@ -259,7 +307,9 @@ setSorteos(), setGrupos(), etc.
 - `getUserSorteos()` - Ver mis sorteos
 
 #### `grupoService.ts` (140 líneas)
+
 **Funciones de comunidades:**
+
 - `createGrupo()` - Crear grupo
 - `getAllGrupos()` - Ver todos
 - `joinGrupo()` - Unirse (máx 3)
@@ -268,7 +318,9 @@ setSorteos(), setGrupos(), etc.
 - `getGruposAfiliados()` - Grupos principales
 
 #### `transactionService.ts` (160 líneas)
+
 **Funciones de pagos:**
+
 - `createTransaction()` - Registrar pago
 - `processMercadoPagoPayment()` - Cobrar en MP
 - `getUserTransactions()` - Ver historial
@@ -276,7 +328,9 @@ setSorteos(), setGrupos(), etc.
 - `getTransactionHistory()` - Historial completo
 
 #### `securityService.ts` (100 líneas)
+
 **Funciones de seguridad:**
+
 - `canAccessSorteos()` - ¿Puede participate en sorteos?
 - `canAccessReferralProgram()` - ¿Puede referir?
 - `canAccessMatches()` - ¿Puede hacer matches?
@@ -289,6 +343,7 @@ setSorteos(), setGrupos(), etc.
 ### 🎨 Pantallas (`src/screens/`)
 
 #### `LoginScreen.tsx` (120 líneas)
+
 ```typescript
 [Email input]
 [Password input]
@@ -296,9 +351,11 @@ setSorteos(), setGrupos(), etc.
 [Register link]
 [Forgot password link]
 ```
+
 **Qué hace:** Login email/password
 
 #### `RegisterScreen.tsx` (150 líneas)
+
 ```typescript
 [Name input]
 [Email input]
@@ -307,9 +364,11 @@ setSorteos(), setGrupos(), etc.
 [Terms checkbox]
 [Register button]
 ```
+
 **Qué hace:** Crear nueva cuenta
 
 #### `DNIVerificationScreen.tsx` (180 líneas)
+
 ```typescript
 [DNI number input]
 [Image picker - Front]
@@ -317,9 +376,11 @@ setSorteos(), setGrupos(), etc.
 [Verify button]
 [Skip button]
 ```
+
 **Qué hace:** Verificación de identidad (seguridad)
 
 #### `EditProfileScreen.tsx` (200 líneas)
+
 ```typescript
 [Profile photo upload]
 [Full name input]
@@ -330,9 +391,11 @@ setSorteos(), setGrupos(), etc.
 [Photo gallery - up to 6]
 [Save button]
 ```
+
 **Qué hace:** Completar perfil usuario
 
 #### `MatchesScreen.tsx` (250 líneas)
+
 ```typescript
 [Card stack with swipe gesture]
 [Heart/Pass buttons]
@@ -341,9 +404,11 @@ setSorteos(), setGrupos(), etc.
 [Profile display]
 [Animated translation + opacity]
 ```
+
 **Qué hace:** Swipe de perfiles (tipo Tinder)
 
 #### `SorteosScreen.tsx` (200 líneas)
+
 ```typescript
 [Sorteos list]
 [Join buttons with cost]
@@ -352,9 +417,11 @@ setSorteos(), setGrupos(), etc.
 [Participant count badge]
 [DNI verification warning]
 ```
+
 **Qué hace:** Raffles con premios
 
 #### `ComunidadesScreen.tsx` (220 líneas)
+
 ```typescript
 [My groups section - max 3/3]
 [Create group modal]
@@ -363,9 +430,11 @@ setSorteos(), setGrupos(), etc.
 [Explore groups section]
 [Join/Leave buttons]
 ```
+
 **Qué hace:** Crear/unirse a comunidades
 
 #### `MonedasScreen.tsx` (240 líneas)
+
 ```typescript
 [Coin balance display]
 [5 coin packages with discounts]
@@ -375,9 +444,11 @@ setSorteos(), setGrupos(), etc.
 [Transaction history]
 [How to earn coins]
 ```
+
 **Qué hace:** Tienda de monedas y suscripciones
 
 #### `ReferidosScreen.tsx` (180 líneas)
+
 ```typescript
 [Referral stats]
 [Copy referral code button]
@@ -386,9 +457,11 @@ setSorteos(), setGrupos(), etc.
 [Bonus information]
 [DNI verification warning]
 ```
+
 **Qué hace:** Programa de referidos
 
 #### `SettingsScreen.tsx` (230 líneas)
+
 ```typescript
 [Email display]
 [Name display]
@@ -400,6 +473,7 @@ setSorteos(), setGrupos(), etc.
 [Logout button + confirm]
 [Danger zone - Deactivate/Delete]
 ```
+
 **Qué hace:** Configuración de cuenta
 
 ---
@@ -407,6 +481,7 @@ setSorteos(), setGrupos(), etc.
 ### 🗺️ Navegación (`src/navigation/`)
 
 #### `AppNavigator.tsx` (200 líneas)
+
 ```typescript
 RootNavigator with conditional auth
   ├─ AuthStack
@@ -421,6 +496,7 @@ RootNavigator with conditional auth
       ├─ 🔗 ReferidosScreen
       └─ ⚙️ SettingsScreen
 ```
+
 **Qué hace:** Navegación completa de la app
 
 ---
@@ -428,57 +504,67 @@ RootNavigator with conditional auth
 ### 🎯 Entrada Principal
 
 #### `App.tsx` (50 líneas)
+
 ```typescript
 <AppNavigator />
 ```
+
 **Qué hace:** Componente raíz
 
 ---
 
 ## 📊 RESUMEN DE LÍNEAS DE CÓDIGO
 
-| Sección | Archivos | Líneas | Lines |
-|---------|----------|--------|-------|
-| **Screens** | 11 | 2,000+ | UI |
-| **Services** | 7 | 1,500+ | Lógica |
-| **Stores** | 3 | 200+ | Estado |
-| **Config** | 2 | 100+ | Init |
-| **Types** | 1 | 180+ | Tipos |
-| **Navigation** | 1 | 200+ | Rutas |
-| **App** | 1 | 50+ | Entry |
-| **Config Files** | 7 | 500+ | Build |
-| **Documentación** | 8 | 2,500+ | Guías |
-| **TOTAL** | **41** | **8,000+** | **Líneas** |
+| Sección           | Archivos | Líneas     | Lines      |
+| ----------------- | -------- | ---------- | ---------- |
+| **Screens**       | 11       | 2,000+     | UI         |
+| **Services**      | 7        | 1,500+     | Lógica     |
+| **Stores**        | 3        | 200+       | Estado     |
+| **Config**        | 2        | 100+       | Init       |
+| **Types**         | 1        | 180+       | Tipos      |
+| **Navigation**    | 1        | 200+       | Rutas      |
+| **App**           | 1        | 50+        | Entry      |
+| **Config Files**  | 7        | 500+       | Build      |
+| **Documentación** | 8        | 2,500+     | Guías      |
+| **TOTAL**         | **41**   | **8,000+** | **Líneas** |
 
 ---
 
 ## 🎯 QUICK REFERENCE: QUÉ ARCHIVO PARA QUÉ
 
 ### Quiero agregar autenticación →
+
 `src/services/authService.ts`
 
 ### Quiero cambiar estilos →
+
 Cada `Screen.tsx` tiene `StyleSheet.create()`
 
 ### Quiero agregar API externa →
+
 `src/services/[newService].ts`
 
 ### Quiero cambiar base de datos →
+
 `src/config/firebase.ts` o `src/config/supabase.ts`
 
 ### Quiero agregar nueva pantalla →
+
 1. Crear: `src/screens/NewScreen.tsx`
 2. Importar en: `src/navigation/AppNavigator.tsx`
 3. Agregar al Navigator
 
 ### Quiero agregar estado global →
+
 1. Crear: `src/store/newStore.ts` (con Zustand)
 2. Usar: `const { state } = useNewStore()`
 
 ### Quiero cambiar mensajes de error →
+
 Buscar en cada servicio los `throw new Error()`
 
 ### Quiero agregar permiso (Android) →
+
 Editar: `app.json` en sección `permissions`
 
 ---
@@ -537,31 +623,33 @@ AppNavigator
 ## 🔑 CONVENCIONES
 
 ### Nombres de archivos
+
 - Screens: `PascalCase + Screen.tsx`
 - Services: `camelCase + Service.ts`
 - Stores: `camelCase + Store.ts`
 - Tipos: `PascalCase.ts`
 
 ### Nombres de funciones (async)
+
 ```typescript
 export async function actionVerb(params) {
   try {
     // logic
     return result;
   } catch (error) {
-    throw new Error('message');
+    throw new Error("message");
   }
 }
 ```
 
 ### Error handling
+
 ```typescript
-Alert.alert('Título', 'Descripción', [
-  { text: 'OK', onPress: () => { } }
-]);
+Alert.alert("Título", "Descripción", [{ text: "OK", onPress: () => {} }]);
 ```
 
 ### State updates
+
 ```typescript
 const [state, setState] = useState(initialValue);
 ```
@@ -595,6 +683,7 @@ const [state, setState] = useState(initialValue);
 Todos los archivos están creados, documentados y listos.
 
 Ahora solo ejecuta:
+
 ```bash
 npm install && expo start
 ```

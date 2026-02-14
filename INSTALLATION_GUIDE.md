@@ -28,10 +28,12 @@ Verás un código QR en la terminal.
 ### Paso 3: Abrir en tu teléfono
 
 **En Android:**
+
 - Descarga la app **"Expo Go"** desde Google Play
 - Abre la app y escanea el código QR
 
 **En iOS:**
+
 - Abre Cámara → Escanea el código QR
 - Toca el link "Open with Expo Go"
 

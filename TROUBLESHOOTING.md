@@ -5,6 +5,7 @@
 ### 1. "npm install no termina"
 
 **Síntomas:**
+
 ```
 npm WARN... stuck
 Downloading packages...
@@ -35,6 +36,7 @@ npm install
 ### 2. "expo start no funciona"
 
 **Síntomas:**
+
 ```
 EADDRINUSE :::19000
 Error: Metro bundler already running
@@ -63,12 +65,14 @@ expo start --clear
 ### 3. "No puedo conectarme desde el teléfono"
 
 **Síntomas:**
+
 ```
 Could not connect to development server
 Network request failed
 ```
 
 **Causas:**
+
 - PC y teléfono en redes diferentes
 - Firewall bloqueando
 - Datos móviles en lugar de WiFi
@@ -100,6 +104,7 @@ expo start --web  # Prueba en navegador primero
 ### 4. "App crashea al iniciar"
 
 **Síntomas:**
+
 ```
 Error: undefined is not an object (evaluating 'firebase.database')
 Red screen of death
@@ -111,18 +116,18 @@ Red screen of death
 // Verificar que firebase.ts esté correcto:
 // src/config/firebase.ts
 
-import { initializeApp } from 'firebase/app';
-import { getDatabase } from 'firebase/database';
-import { getAuth } from 'firebase/auth';
+import { initializeApp } from "firebase/app";
+import { getDatabase } from "firebase/database";
+import { getAuth } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey: 'TU_API_KEY',  // ← Debe tener valor
-  authDomain: 'TU_DOMAIN',
-  databaseURL: 'TU_URL',
-  projectId: 'TU_PROJECT',
-  storageBucket: 'TU_BUCKET',
-  messagingSenderId: 'TU_SENDER',
-  appId: 'TU_APP_ID'
+  apiKey: "TU_API_KEY", // ← Debe tener valor
+  authDomain: "TU_DOMAIN",
+  databaseURL: "TU_URL",
+  projectId: "TU_PROJECT",
+  storageBucket: "TU_BUCKET",
+  messagingSenderId: "TU_SENDER",
+  appId: "TU_APP_ID",
 };
 
 export const app = initializeApp(firebaseConfig);
@@ -131,6 +136,7 @@ export const auth = getAuth(app);
 ```
 
 **Si sigue fallando:**
+
 ```bash
 # 1. Limpia cache de Expo
 expo start --clear
@@ -220,6 +226,7 @@ if (!MP_TOKEN || !MP_TOKEN.startsWith('TEST_')) {
 ```
 
 **Para producción:**
+
 ```javascript
 // Necesitas:
 // 1. Cuenta vigente en Mercado Pago
@@ -233,6 +240,7 @@ if (!MP_TOKEN || !MP_TOKEN.startsWith('TEST_')) {
 ### 8. "Firebase authentication no funciona"
 
 **Síntomas:**
+
 ```
 Error: Missing or invalid API Key
 [auth/invalid-api-key]
@@ -265,18 +273,15 @@ expo start --clear
 
 ```javascript
 // Verificar en authStore.ts:
-import { ref, onValue } from 'firebase/database';
+import { ref, onValue } from "firebase/database";
 
-const unsubscribe = onValue(
-  ref(database, `users/${uid}/coins`),
-  (snapshot) => {
-    const coins = snapshot.val() || 0;
-    setCoins(coins);  // ← Esto debe ejecutarse
-  }
-);
+const unsubscribe = onValue(ref(database, `users/${uid}/coins`), (snapshot) => {
+  const coins = snapshot.val() || 0;
+  setCoins(coins); // ← Esto debe ejecutarse
+});
 
 // Limpiar listener sin olvidar:
-return unsubscribe;  // En useEffect cleanup
+return unsubscribe; // En useEffect cleanup
 ```
 
 ---
@@ -311,18 +316,16 @@ cd android && gradlew assembleDebug
 
 ```javascript
 // En MatchesScreen.tsx - Memoizar componentes
-const Card = React.memo(({ profile }) => (
-  <View>{/* Card UI */}</View>
-));
+const Card = React.memo(({ profile }) => <View>{/* Card UI */}</View>);
 
 // Lazy load imágenes
-import FastImage from 'react-native-fast-image';
+import FastImage from "react-native-fast-image";
 
 <FastImage
   source={{ uri: profile.image }}
   style={{ width: 300, height: 400 }}
   cache="cacheOnly"
-/>
+/>;
 ```
 
 ---
@@ -373,15 +376,15 @@ export async function getUserMatches(userId) {
 
 ```javascript
 // En AppNavigator.tsx:
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense } from "react";
 
-const MatchesScreen = lazy(() => import('../screens/MatchesScreen'));
-const SorteosScreen = lazy(() => import('../screens/SorteosScreen'));
+const MatchesScreen = lazy(() => import("../screens/MatchesScreen"));
+const SorteosScreen = lazy(() => import("../screens/SorteosScreen"));
 
 // En renderización:
 <Suspense fallback={<LoadingScreen />}>
   <MatchesScreen />
-</Suspense>
+</Suspense>;
 ```
 
 ---
@@ -392,14 +395,10 @@ const SorteosScreen = lazy(() => import('../screens/SorteosScreen'));
 // En MatchesScreen.tsx - useNativeDriver para performance
 <Animated.View
   style={{
-    transform: [
-      { translateX: pan.x },
-      { rotate: spin },
-    ],
+    transform: [{ translateX: pan.x }, { rotate: spin }],
     // ← useNativeDriver: true (en Animated.createAnimatedComponent)
   }}
->
-</Animated.View>
+></Animated.View>
 
 // useNativeDriver hace animaciones en thread nativo (más rápido)
 ```
@@ -410,7 +409,7 @@ const SorteosScreen = lazy(() => import('../screens/SorteosScreen'));
 
 ```javascript
 // En firebase.ts:
-import { enableLogging } from 'firebase/database';
+import { enableLogging } from "firebase/database";
 
 // Desactivar logs en producción:
 if (!__DEV__) {
@@ -420,9 +419,9 @@ if (!__DEV__) {
 // Limitar listeners activos:
 // En cada pantalla, desuscribir al salir:
 useEffect(() => {
-  const unsubscribe = onValue(ref(database, 'path'), callback);
-  
-  return () => unsubscribe();  // Cleanup crítica
+  const unsubscribe = onValue(ref(database, "path"), callback);
+
+  return () => unsubscribe(); // Cleanup crítica
 }, []);
 ```
 
@@ -432,16 +431,16 @@ useEffect(() => {
 
 ```javascript
 // No cargar imágenes fullsize:
-import * as ImageManipulator from 'expo-image-manipulator';
+import * as ImageManipulator from "expo-image-manipulator";
 
 async function optimizeImage(uri) {
   const result = await ImageManipulator.manipulateAsync(
     uri,
     [{ resize: { width: 400, height: 600 } }],
-    { compress: 0.8, format: 'jpeg' }
+    { compress: 0.8, format: "jpeg" },
   );
-  
-  return result.uri;  // ← 80KB en lugar de 2MB
+
+  return result.uri; // ← 80KB en lugar de 2MB
 }
 ```
 
@@ -453,16 +452,16 @@ async function optimizeImage(uri) {
 // Evitar re-renders innecesarios:
 export const useAuthStore = create((set) => ({
   user: null,
-  
+
   // ✅ BIEN - Selector específico
   setUser: (user) => set({ user }),
 }));
 
 // En componente:
-const user = useAuthStore(state => state.user);  // Solo re-render si user cambia
+const user = useAuthStore((state) => state.user); // Solo re-render si user cambia
 
 // ❌ MAL - Subscripción total
-const { user, coins, premium } = useAuthStore();  // Re-render por cualquier cambio
+const { user, coins, premium } = useAuthStore(); // Re-render por cualquier cambio
 ```
 
 ---
@@ -487,14 +486,14 @@ react-devtools
 
 ```javascript
 // En App.tsx:
-import { useEffect } from 'react';
-import { PerformanceView } from 'react-native-performance';
+import { useEffect } from "react";
+import { PerformanceView } from "react-native-performance";
 
 export default function App() {
   useEffect(() => {
     if (__DEV__) {
       // Ver FPS y memory en dev
-      console.log('Performance Monitoring Enabled');
+      console.log("Performance Monitoring Enabled");
     }
   }, []);
 
@@ -502,7 +501,7 @@ export default function App() {
 }
 
 // En production, usa Firebase Performance:
-import { initializePerformance } from 'firebase/performance';
+import { initializePerformance } from "firebase/performance";
 initializePerformance(app);
 ```
 
@@ -510,14 +509,14 @@ initializePerformance(app);
 
 ## 📊 MÉTRICAS A VIGILAR
 
-| Métrica | Meta | Cómo medir |
-|---------|------|-----------|
-| Tamaño APK | < 50MB | eas build logs |
-| Bundle JS | < 500KB | expo build:web |
-| FPS | 60 | React DevTools |
-| Memory | < 100MB | adb shell dumpsys meminfo |
-| Load time | < 3 seg | Network tab Chrome |
-| Firebase latency | < 500ms | Console.time() |
+| Métrica          | Meta    | Cómo medir                |
+| ---------------- | ------- | ------------------------- |
+| Tamaño APK       | < 50MB  | eas build logs            |
+| Bundle JS        | < 500KB | expo build:web            |
+| FPS              | 60      | React DevTools            |
+| Memory           | < 100MB | adb shell dumpsys meminfo |
+| Load time        | < 3 seg | Network tab Chrome        |
+| Firebase latency | < 500ms | Console.time()            |
 
 ---
 
@@ -527,7 +526,7 @@ initializePerformance(app);
 ## Antes de publicar:
 
 [ ] Todos los keys de Firebase en variables de entorno
-[ ] Mercado Pago en production mode (no TEST_)
+[ ] Mercado Pago en production mode (no TEST\_)
 [ ] Firebase Security Rules restrictivas (no abierto)
 [ ] Certificado SSL/HTTPS
 [ ] Política de privacidad en privacy.md
@@ -554,6 +553,7 @@ initializePerformance(app);
 Si sigue fallando:
 
 1. **Logs completos:**
+
    ```bash
    expo start > debug.log 2>&1
    # Adjunta debug.log en un issue

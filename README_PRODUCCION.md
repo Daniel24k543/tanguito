@@ -7,6 +7,7 @@
 ## ✅ COMPLETADO ESTA SESIÓN
 
 ### 🗄️ Backend (Supabase PostgreSQL)
+
 - ✅ **SCHEMA_PRODUCCION.sql** creado (350+ líneas)
   - 8 tablas: profiles, user_streaks, content_reports, referrals, likes, matches, premium_subscriptions, notifications_logs
   - Relaciones FK correctas (profiles es tabla base)
@@ -15,6 +16,7 @@
   - 2 vistas (nearby_users, top_referrers)
 
 ### 💳 Pago - Mercado Pago Perú
+
 - ✅ **mercadoPagoPeruService.ts** creado (400+ líneas)
   - 3 planes de pago en Soles:
     - Tanguito Oro: S/ 9.99 → 500 coins
@@ -29,6 +31,7 @@
   - Deep linking configurado
 
 ### 🚀 Edge Function (Deno)
+
 - ✅ **mercadopago-webhook/index.ts** desplegable
   - Recibe evento `payment.updated` de MP
   - Valida firma del webhook
@@ -36,6 +39,7 @@
   - Si approved: activa premium con coins bonus
 
 ### 📱 React Native Screens
+
 - ✅ **SubscriptionScreen.tsx** (500+ líneas)
   - Muestra 3 planes con precios en Soles
   - Botón "Comprar" integrado con MP
@@ -59,6 +63,7 @@
   - Previene cierre de app
 
 ### 🧭 Navegación & Deep Linking
+
 - ✅ **RootNavigator.tsx** (400+ líneas)
   - NavigationContainer con linking
   - Deep link prefixes: `tanguito://`, `https://tanguito.app/`
@@ -70,6 +75,7 @@
   - Documentación de testing
 
 ### ⚙️ Configuración Producción
+
 - ✅ **app.json** actualizado (JSON puro, NO CommonJS)
   - Eliminado: Todos los Firebase keys ✅ CERO Firebase
   - Agregado: scheme `tanguito://`
@@ -82,6 +88,7 @@
   - EAS updates configuration
 
 ### 📚 Documentación
+
 - ✅ **INTEGRATION_GUIDE.md** (600+ líneas)
   - Estructura de carpetas completa
   - Paso a paso de configuración
@@ -96,6 +103,7 @@
 ## ⏳ FALTA POR COMPLETAR
 
 ### 🖥️ Frontend Screens (Media prioridad)
+
 - ⏳ **HomeScreen.tsx** - Descubrimiento de perfiles
   - Cargar perfiles cerca (por ubicación)
   - Swipe left (no me interesa) / Swipe right (like)
@@ -122,6 +130,7 @@
   - Opción: like back / pass
 
 ### 🔐 Autenticación (Media prioridad)
+
 - ⏳ **AuthContext.tsx** mejorado
   - Supabase Auth (email/password o SMS)
   - onAuthStateChange listener
@@ -130,6 +139,7 @@
   - Verificación de email
 
 ### 🎁 Valentine Campaign (Baja prioridad)
+
 - ⏳ Ejecutar Valentine14 scheduler
   - Enviar push notifications el 14 Feb
   - Mensaje: "Tanguito Oro en descuento"
@@ -137,6 +147,7 @@
   - Verificar que +500 bonus se agrega
 
 ### 📊 Analytics & Monitoring (Baja prioridad)
+
 - ⏳ Sentry integration (error tracking)
 - ⏳ LogRocket (session replay)
 - ⏳ Mixpanel (user analytics)
@@ -146,6 +157,7 @@
 ## 🚀 PASOS PRÓXIMOS (Prioridad)
 
 ### 1️⃣ INMEDIATO: Setup Supabase Edge Function (15 min)
+
 ```bash
 # Instalar CLI
 npm install -g @supabase/cli
@@ -165,6 +177,7 @@ supabase functions deploy mercadopago-webhook --no-verify-jwt
 ```
 
 ### 2️⃣ INMEDIATO: Ejecutar schema en Supabase (10 min)
+
 ```sql
 -- IR A: Supabase > SQL Editor > New Query
 -- PEGAR: Contenido completo de SCHEMA_PRODUCCION.sql
@@ -173,6 +186,7 @@ supabase functions deploy mercadopago-webhook --no-verify-jwt
 ```
 
 ### 3️⃣ INMEDIATO: Configurar webhook en Mercado Pago (10 min)
+
 ```
 1. MP Dashboard > Configuration > Webhooks
 2. Add new webhook
@@ -182,23 +196,27 @@ supabase functions deploy mercadopago-webhook --no-verify-jwt
 ```
 
 ### 4️⃣ HOY: Crear AuthContext.tsx
+
 - Supabase Auth (no Firebase!)
 - onAuthStateChange listener
 - Cargar perfil de usuario
 - Persistir sesión
 
 ### 5️⃣ HOY: Crear HomeScreen.tsx
+
 - Query nearby_users view
 - Mostrar perfiles en cards
 - Like/Pass buttons
 - Integrar con SubscriptionScreen (redirect si no hay coins)
 
 ### 6️⃣ ESTA SEMANA: Crear ChatScreen
+
 - Realtime updates con Supabase
 - Enviar/recibir mensajes
 - Notificaciones push
 
 ### 7️⃣ ANTES DE PRODUCCIÓN: EAS Build & Submit
+
 ```bash
 # Setup EAS
 npm install -g eas-cli
@@ -220,6 +238,7 @@ eas submit --platform android
 ## 📋 CHECKLIST RÁPIDO
 
 ### Para que HomeScreen funcione:
+
 - [ ] AuthContext con Supabase Auth
 - [ ] Supabase schema ejecutado
 - [ ] HomeScreen query profiles by location
@@ -227,6 +246,7 @@ eas submit --platform android
 - [ ] RLS policies verificadas
 
 ### Para que Pago funcione end-to-end:
+
 - [ ] Edge Function deployed
 - [ ] MP access token en secrets
 - [ ] Webhook URL registrada en MP dashboard
@@ -234,6 +254,7 @@ eas submit --platform android
 - [ ] Deep links funcionando (test con adb/xcrun)
 
 ### Para producción:
+
 - [ ] Todos tests passed
 - [ ] Error handling sin crashes
 - [ ] MP en PRODUCTION (no sandbox)
@@ -298,7 +319,7 @@ eas submit --platform android
 
 ```typescript
 // En cualquier Screen:
-import mercadoPagoPeruService from '../services/mercadoPagoPeruService';
+import mercadoPagoPeruService from "../services/mercadoPagoPeruService";
 
 // Test 1: ¿Planes disponibles?
 const plans = await mercadoPagoPeruService.getAvailablePlans();
@@ -306,14 +327,14 @@ console.log(plans);
 
 // Test 2: ¿Crear preferencia?
 const pref = await mercadoPagoPeruService.createPaymentPreference(
-  'test-user-123',
-  'tanguito-oro',
-  'test@example.com'
+  "test-user-123",
+  "tanguito-oro",
+  "test@example.com",
 );
 console.log(pref.initPoint); // URL del checkout
 
 // Test 3: ¿Status premium?
-const status = await mercadoPagoPeruService.getPremiumStatus('test-user-123');
+const status = await mercadoPagoPeruService.getPremiumStatus("test-user-123");
 console.log(status); // { isPremium: false, ...}
 ```
 

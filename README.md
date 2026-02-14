@@ -10,7 +10,7 @@ Una aplicación de citas moderna con características únicas: sorteos diarios, 
 💰 **Sistema de monedas** - Compra, gana, referir amigos  
 🔐 **Verificación DNI** - Seguridad frente a fraudes  
 🔗 **Programa referidos** - Gana 100 monedas por amigo  
-💳 **Mercado Pago integrado** - Pagos en tiempo real  
+💳 **Mercado Pago integrado** - Pagos en tiempo real
 
 ## Tecnologías
 
@@ -137,23 +137,25 @@ tanguito/
 
 ### Pantallas principales
 
-| Pantalla | Función |
-|----------|---------|
-| ❤️ Descubre | Matches con efectos deslizables |
-| 🎁 Sorteos | Participar en sorteos con premios |
-| 👥 Comunidades | Unirse/crear grupos (máx. 3) |
-| 🪙 Tienda | Comprar monedas o suscripciones |
-| 🔗 Referir | Programa de referidos con códigos |
-| ⚙️ Ajustes | Perfil, seguridad, cuenta |
+| Pantalla       | Función                           |
+| -------------- | --------------------------------- |
+| ❤️ Descubre    | Matches con efectos deslizables   |
+| 🎁 Sorteos     | Participar en sorteos con premios |
+| 👥 Comunidades | Unirse/crear grupos (máx. 3)      |
+| 🪙 Tienda      | Comprar monedas o suscripciones   |
+| 🔗 Referir     | Programa de referidos con códigos |
+| ⚙️ Ajustes     | Perfil, seguridad, cuenta         |
 
 ## Seguridad
 
 ### Sistema de bloqueos
+
 - **Sin DNI verificado**: No acceso a sorteos, referidos, monetización
 - **Verificado**: Acceso completo a todas las funciones
 - **Premium**: Funciones VIP desbloqueadas
 
 ### Validaciones de fraude
+
 - Verificación de identidad obligatoria
 - Rate limiting en transacciones
 - Límites por transacción: $0.01 - $1,000
@@ -162,13 +164,14 @@ tanguito/
 ## API Firebase
 
 ### Rutas principales
+
 ```
 users/{userId}
   - fullName, email, age, gender
   - dniVerified, dniNumber
   - coins, isPremium
   - referralCode, referralCount
-  
+
 matches/{matchId}
   - userId1, userId2
   - status, createdAt
@@ -192,6 +195,7 @@ transactions/{transactionId}
 ## API Supabase
 
 ### Tablas
+
 - `users` - Perfil completo
 - `transactions` - Historial de pagos
 - `subscriptions` - Suscripciones activas
@@ -200,6 +204,7 @@ transactions/{transactionId}
 ## Mercado Pago Integration
 
 El sistema está preparado para:
+
 - Compra de monedas (50, 150, 350, 800, 2000)
 - Suscripciones mensuales (Basic, Plus, Premium)
 - Comisión: 5-10% según plan
@@ -241,22 +246,26 @@ eas build --platform android --profile preview
 ## Troubleshooting
 
 ### "Module not found"
+
 ```bash
 npm install
 expo prebuild --clean
 ```
 
 ### "Firebase auth not initializing"
+
 - Verificar config/firebase.ts
 - Comprobar permisos en Firebase Console
 
 ### "Navegación no funciona"
+
 - Verificar AppNavigator.tsx
 - Comprobar store/authStore.ts
 
 ## Contribuciones
 
 Las contribuciones son bienvenidas. Por favor:
+
 1. Fork el proyecto
 2. Crea una rama (`git checkout -b feature/AmazingFeature`)
 3. Commit cambios (`git commit -m 'Add AmazingFeature'`)
@@ -270,6 +279,7 @@ Proyecto privado - Todos los derechos reservados © 2026 Tanguito
 ## Contacto
 
 Para dudas o sugerencias:
+
 - Email: info@tanguito.app
 - Discord: [Canal Tanguito]
 - Twitter: @TanguitoApp

@@ -24,7 +24,7 @@ Una **app de citas completa y profesional** con características únicas:
 ✅ Bloqueos de funciones según verificación  
 ✅ Validación de fraude básica  
 ✅ Rate limiting en transacciones  
-✅ Límites por transacción ($0.01-$1,000)  
+✅ Límites por transacción ($0.01-$1,000)
 
 ### 💰 Sistema de monetización
 
@@ -32,7 +32,7 @@ Una **app de citas completa y profesional** con características únicas:
 ✅ Suscripciones (Basic $4.99, Plus $9.99, Premium $19.99)  
 ✅ Programa referidos (100 monedas por amigo)  
 ✅ Ganancia por sorteos y logins diarios  
-✅ Integración Mercado Pago lista  
+✅ Integración Mercado Pago lista
 
 ### 🎮 Features principales
 
@@ -41,7 +41,7 @@ Una **app de citas completa y profesional** con características únicas:
 ✅ Grupos monetizables  
 ✅ Monedas con compra/venta  
 ✅ Referidos con códigos personalizados  
-✅ Historial de transacciones  
+✅ Historial de transacciones
 
 ## 📁 Estructura de archivos
 
@@ -122,6 +122,7 @@ eas build --platform android --profile preview
 ## 📊 Base de datos (Firebase Realtime)
 
 Rutas principales:
+
 ```
 users/{userId}
   ├── email
@@ -165,18 +166,19 @@ transactions/{id}
 ✅ **Firebase** - Auth, RTDB, Storage  
 ✅ **Supabase** - Backup DB  
 ✅ **Mercado Pago** - Pagos (estructura lista)  
-✅ **ImagePicker** - Fotos  
+✅ **ImagePicker** - Fotos
 
 ## 🎨 Diseño
 
 ✅ **Color primario**: #ff4458 (rosa)  
 ✅ **Limpio y profesional** - Sin demasiados emojis  
 ✅ **Responsive** - Adaptado a todos los tamaños  
-✅ **Tiempo real** - Todo en Firebase  
+✅ **Tiempo real** - Todo en Firebase
 
 ## ⚙️ Configuración de seguridad
 
 ### Bloqueos por DNI:
+
 - ❌ Sin DNI: NO acceso a sorteos
 - ❌ Sin DNI: NO acceso a referidos
 - ❌ Sin DNI: NO monetizar grupos

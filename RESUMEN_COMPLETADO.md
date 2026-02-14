@@ -8,25 +8,26 @@
 
 ### ✅ 11 PANTALLAS COMPLETAS
 
-| # | Pantalla | Función | Estado |
-|---|----------|---------|--------|
-| 1 | **Login** | Autenticación email/password | ✅ Lista |
-| 2 | **Registro** | Crear cuenta nueva | ✅ Lista |
-| 3 | **Verificación DNI** | Seguridad + fotos | ✅ Lista |
-| 4 | **Editar Perfil** | Datos + 6 fotos | ✅ Lista |
-| 5 | **❤️ Matches** | Swipe type Tinder | ✅ Lista |
-| 6 | **🎁 Sorteos** | Raffles con rueda | ✅ Lista |
-| 7 | **👥 Comunidades** | Crear/unirse grupos | ✅ Lista |
-| 8 | **🪙 Tienda** | Monedas + suscripción | ✅ Lista |
-| 9 | **🔗 Referidos** | Código personal + ganancias | ✅ Lista |
-| 10 | **⚙️ Ajustes** | Cuenta + seguridad | ✅ Lista |
-| 11 | **BONUS: Historial** | Transacciones guardadas | ✅ Incluido |
+| #   | Pantalla             | Función                      | Estado      |
+| --- | -------------------- | ---------------------------- | ----------- |
+| 1   | **Login**            | Autenticación email/password | ✅ Lista    |
+| 2   | **Registro**         | Crear cuenta nueva           | ✅ Lista    |
+| 3   | **Verificación DNI** | Seguridad + fotos            | ✅ Lista    |
+| 4   | **Editar Perfil**    | Datos + 6 fotos              | ✅ Lista    |
+| 5   | **❤️ Matches**       | Swipe type Tinder            | ✅ Lista    |
+| 6   | **🎁 Sorteos**       | Raffles con rueda            | ✅ Lista    |
+| 7   | **👥 Comunidades**   | Crear/unirse grupos          | ✅ Lista    |
+| 8   | **🪙 Tienda**        | Monedas + suscripción        | ✅ Lista    |
+| 9   | **🔗 Referidos**     | Código personal + ganancias  | ✅ Lista    |
+| 10  | **⚙️ Ajustes**       | Cuenta + seguridad           | ✅ Lista    |
+| 11  | **BONUS: Historial** | Transacciones guardadas      | ✅ Incluido |
 
 ---
 
 ## 🛠️ ARQUITECTURA ENTREGADA
 
 ### **7 Servicios (Business Logic)**
+
 ```
 authService.ts          → Registro, login, logout, referral codes
 userService.ts          → Perfiles, DNI, monedas, premium
@@ -38,6 +39,7 @@ securityService.ts      → Bloqueos por DNI, rate limiting
 ```
 
 ### **3 Global State Stores (Zustand)**
+
 ```
 authStore.ts            → Usuario + loading
 matchStore.ts           → Matches actuales
@@ -45,6 +47,7 @@ appStore.ts             → Sorteos, grupos, membresías
 ```
 
 ### **Configuración Profesional**
+
 ```
 firebase.ts             → Realtime database + auth
 supabase.ts             → Backup DB + transacciones
@@ -52,6 +55,7 @@ TypeScript types        → 15+ interfaces tipadas
 ```
 
 ### **Navegación Completa**
+
 ```
 AppNavigator.tsx        → Auth flow + 6-tab main app
 ```
@@ -61,22 +65,26 @@ AppNavigator.tsx        → Auth flow + 6-tab main app
 ## 💾 INFRAESTRUCTURA INTEGRADA
 
 ### ✅ Firebase
+
 - **Authentication** (Email/Password)
 - **Realtime Database** (usuarios, matches, sorteos, grupos)
 - **Storage** (fotos de perfil)
 - **Offline persistence** (datos locales)
 
 ### ✅ Supabase
+
 - **Backup database** (usuarios, transacciones)
 - **Authentication alternativa**
 - **Ready for API key** (fácil agregar)
 
 ### ✅ Mercado Pago
+
 - **Integration structure** (listo para webhook)
 - **Test mode** (simula pagos)
 - **Transaction logging** (historial guardado)
 
 ### ✅ React Native Stack
+
 - **React Native + Expo** (cross-platform)
 - **React Navigation** (6-tab moderna)
 - **Zustand** (state management elegante)
@@ -87,17 +95,20 @@ AppNavigator.tsx        → Auth flow + 6-tab main app
 ## 🔐 SEGURIDAD IMPLEMENTADA
 
 ### ✅ Verificación DNI
+
 - Obligatoria antes de sorteos/referidos
 - Captura frente y dorso
 - Formato validado
 
 ### ✅ Bloqueos por Usuario
+
 ```
 Sin DNI verificado:        ❌ Sorteos ❌ Referidos ❌ Monetizar
 Con DNI verificado:        ✅ TODO DESBLOQUEADO
 ```
 
 ### ✅ Protección de Datos
+
 - Firebase security rules
 - Validación de montos ($0.01-$1000)
 - Rate limiting structure
@@ -109,15 +120,16 @@ Con DNI verificado:        ✅ TODO DESBLOQUEADO
 
 ### Tipos de Ingresos
 
-| Canal | Ingresos | Feature |
-|-------|----------|---------|
-| **Monedas** | Pago directo | 5 tiers con descuentos |
-| **Suscripción** | Recurrente | 3 planes (Basic, Plus, Premium) |
-| **Referidos** | Comisión | 100 monedas por referral |
-| **Comunidades** | Suscripción | Monetizar grupos |
-| **Sorteos** | Participación | +10 monedas entrada |
+| Canal           | Ingresos      | Feature                         |
+| --------------- | ------------- | ------------------------------- |
+| **Monedas**     | Pago directo  | 5 tiers con descuentos          |
+| **Suscripción** | Recurrente    | 3 planes (Basic, Plus, Premium) |
+| **Referidos**   | Comisión      | 100 monedas por referral        |
+| **Comunidades** | Suscripción   | Monetizar grupos                |
+| **Sorteos**     | Participación | +10 monedas entrada             |
 
 ### Setup Mercado Pago
+
 ```
 ✅ Estructura lista para webhook
 ✅ Test keys embebidas
@@ -130,6 +142,7 @@ Con DNI verificado:        ✅ TODO DESBLOQUEADO
 ## 📱 FUNCIONALIDADES ÚNICAMENTE COOL
 
 ### ❤️ MATCHES CON EFECTO SWIPE
+
 - Animación de tarjetas con Animated API
 - Gestos deslizables (PanResponder)
 - Notificación "¡MATCH!" en modal
@@ -137,12 +150,14 @@ Con DNI verificado:        ✅ TODO DESBLOQUEADO
 - Contador de perfiles (X de Y)
 
 ### 🎁 SORTEOS CON RUEDA
+
 - Animación de spinning wheel
 - Draw automático de ganadores
 - Modal con resultados
 - Premios con etiquetas coloridas
 
 ### 👥 COMUNIDADES MONETIZABLES
+
 - Crear grupos ilimitados (máx 3 miembros)
 - Toggle monetización
 - Precio customizable $/mes
@@ -150,12 +165,14 @@ Con DNI verificado:        ✅ TODO DESBLOQUEADO
 - Badge 👑 para creador
 
 ### 🪙 TIENDA CON DESCUENTOS
+
 - 5 paquetes de monedas
 - 3 planes de suscripción
 - Descuentos progresivos (-10%, -20%, -25%)
 - Ver historial de todas las compras
 
 ### 🔗 REFERRAL AUTOMÁTICO
+
 - Código personal único por usuario
 - Copiar/compartir (WhatsApp, email, link)
 - +10 monedas por referral exitoso
@@ -183,6 +200,7 @@ RESUMEN_FINAL.md            ← Resumen de lo construido
 ## 🚀 CÓMO EMPEZAR AHORA
 
 ### Opción 1: En tu teléfono (🌟 RECOMENDADO)
+
 ```powershell
 cd "c:\Users\magis\Pictures\Tanguito"
 npm install
@@ -193,23 +211,28 @@ expo start
 # 2. Escanea código QR
 # 3. ¡App abre!
 ```
+
 ⏱️ Tiempo: 5 minutos
 
 ### Opción 2: En emulador Android
+
 ```powershell
 # Requiere: Android Studio
 # Abre emulador, luego:
 expo start --android
 ```
+
 ⏱️ Tiempo: 10 minutos
 
 ### Opción 3: Crear APK para compartir
+
 ```powershell
 eas build --platform android --profile preview
 
 # Descargar de https://expo.dev
 # Instalar en cualquier teléfono
 ```
+
 ⏱️ Tiempo: 15 minutos
 
 ---
@@ -222,6 +245,7 @@ Password: Test123456
 ```
 
 Úsalo para:
+
 - Probar login
 - Completar perfil
 - Probar todas las pantallas
@@ -255,6 +279,7 @@ c:\Users\magis\Pictures\Tanguito\
 ## ✨ LO QUE HACE ESPECIAL ESTA APP
 
 ### 🏆 Características únicas
+
 1. **DNI verificación** → Bloquea usuarios fraudulentos
 2. **Sorteos con rueda** → Experiencia gamificada
 3. **Comunidades monetizables** → Múltiples ingresos
@@ -270,16 +295,16 @@ c:\Users\magis\Pictures\Tanguito\
 
 ## 🔧 TECNOLOGÍAS
 
-| Aspecto | Tecnología | Versión |
-|--------|-----------|---------|
-| Framework | React Native + Expo | Última |
-| Lenguaje | TypeScript | 5.0+ |
-| State | Zustand | 4.0+ |
-| DB Principal | Firebase Realtime | 9.23.0 |
-| DB Backup | Supabase | 2.0+ |
-| Auth | Firebase Auth | Integrada |
-| Pagos | Mercado Pago | v2 API |
-| Navegación | React Navigation | 6.0+ |
+| Aspecto      | Tecnología          | Versión   |
+| ------------ | ------------------- | --------- |
+| Framework    | React Native + Expo | Última    |
+| Lenguaje     | TypeScript          | 5.0+      |
+| State        | Zustand             | 4.0+      |
+| DB Principal | Firebase Realtime   | 9.23.0    |
+| DB Backup    | Supabase            | 2.0+      |
+| Auth         | Firebase Auth       | Integrada |
+| Pagos        | Mercado Pago        | v2 API    |
+| Navegación   | React Navigation    | 6.0+      |
 
 ---
 
@@ -309,6 +334,7 @@ APIs externas:      3 (Firebase, Supabase, MP)
 La arquitectura está diseñada para crecer:
 
 ### Agregar nueva pantalla
+
 ```bash
 1. Crear archivo: src/screens/NewScreen.tsx
 2. Agregar a navigator
@@ -317,6 +343,7 @@ La arquitectura está diseñada para crecer:
 ```
 
 ### Agregar nuevo servicio
+
 ```bash
 1. Crear: src/services/newService.ts
 2. Usar desde screens via import
@@ -324,6 +351,7 @@ La arquitectura está diseñada para crecer:
 ```
 
 ### Agregar storage de fotos
+
 ```bash
 1. Las fotos ya suben a Firebase Storage
 2. Solo necesitas habilitar Storage en Firebase Console
@@ -335,24 +363,28 @@ La arquitectura está diseñada para crecer:
 ## 🚨 PRÓXIMAS ACCIONES RECOMENDADAS
 
 ### Inmediatas (hoy)
+
 - [ ] Leer START_HERE.md
 - [ ] Ejecutar `npm install`
 - [ ] Probar en Expo Go
 - [ ] Probar login
 
 ### Esta semana
+
 - [ ] Agregar tus fotos/assets
 - [ ] Personalizar colores
 - [ ] Cambiar nombre de la app
 - [ ] Probar APK build
 
 ### Este mes
+
 - [ ] Configurar Mercado Pago production
 - [ ] Setup Firebase Security Rules
 - [ ] Publicar en Play Store
 - [ ] Agregar más contenido
 
 ### Este trimestre
+
 - [ ] Video soporte en perfiles
 - [ ] Chat grupal en comunidades
 - [ ] Notificaciones push
@@ -363,24 +395,28 @@ La arquitectura está diseñada para crecer:
 ## 💡 TIPS Y TRICKS
 
 ### 🔍 Ver todos los errores
+
 ```bash
 expo start  # Mira console en terminal
 npx tsc --noEmit  # TypeScript errors
 ```
 
 ### ⚡ Desarrollo rápido
+
 ```bash
 expo start --web  # Prueba en navegador primero
 # Mucho más rápido que en teléfono
 ```
 
 ### 🛠️ Debug modes
+
 ```bash
 Presiona 'j' en pantalla Expo Go → Developer menu
 Ver console → Errors y logs
 ```
 
 ### 📦 Optimización
+
 ```bash
 // Imágenes: redimensiona a <100KB
 // Code: lazy load screens pesadas
@@ -393,6 +429,7 @@ Ver console → Errors y logs
 
 ```markdown
 ❌ NO HACER:
+
 - Publicar con keys sensibles en código
 - Dejar Firebase abierto (security rules)
 - Test keys de Mercado Pago
@@ -401,6 +438,7 @@ Ver console → Errors y logs
 - Firebase realtime ilimitado
 
 ✅ SÍ HACER:
+
 - Usar variables de entorno
 - Restringir Firebase security rules
 - Production keys en MP
@@ -452,6 +490,7 @@ Si tienes dudas:
 **Tu app Tanguito está LISTA PARA USAR.**
 
 Todo está:
+
 - ✅ Creado
 - ✅ Configurado
 - ✅ Documentado
@@ -461,6 +500,7 @@ Todo está:
 **No necesitas crear nada más desde cero.**
 
 Solo necesitas:
+
 1. Ejecutar `npm install`
 2. Ejecutar `expo start`
 3. Escanear QR

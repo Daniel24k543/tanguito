@@ -1,6 +1,6 @@
 ╔════════════════════════════════════════════════════════════════════════════╗
-║              🚀 SETUP RÁPIDO SIN CRASHES - SIGUE EXACTAMENTE               ║
-║                     Tanguito APK v1.0.0 Production Ready                   ║
+║ 🚀 SETUP RÁPIDO SIN CRASHES - SIGUE EXACTAMENTE ║
+║ Tanguito APK v1.0.0 Production Ready ║
 ╚════════════════════════════════════════════════════════════════════════════╝
 
 ## ⏱️ TIEMPO TOTAL: ~15 MINUTOS
@@ -10,12 +10,14 @@
 # PASO 0️⃣: ANTES DE EMPEZAR
 
 **Necesitas tener instalado:**
+
 - Node.js 18+ → https://nodejs.org/
 - Expo CLI → `npm install -g expo-cli`
 - EAS CLI → `npm install -g eas-cli`
 - Git (para commitear cambios)
 
 **Verifica:**
+
 ```bash
 node --version    # Debe ser v18.0.0 o mayor
 npm --version     # Debe ser 9.0.0 o mayor
@@ -48,6 +50,7 @@ Reemplaza estos placeholders con TUS credenciales:
 → VER: `1_CREDENCIALES_SETUP.md`
 
 ✅ **Verificación:**
+
 - `projectId`: No debe contener "REEMPLAZA"
 - `supabaseUrl`: Debe ser `https://XXXXX.supabase.co`
 - `supabaseAnonKey`: Debe empezar con `eyJ`
@@ -99,6 +102,7 @@ npm start -- --reset-cache
 ```
 
 **Debería ver:**
+
 ```
 Starting Metro Bundler
 Tunnel URL: exp://...
@@ -106,11 +110,13 @@ Tunnel URL: exp://...
 ```
 
 **En tu teléfono:**
+
 1. Abre app Expo Go
 2. Escanea el QR que aparece en terminal
 3. Debería ver HomeScreen SIN CRASHES ✅
 
 **Si CRASHES:**
+
 - Shake con el teléfono → Ver error en rojo
 - Luego: Paso 5 (Debugging)
 
@@ -185,24 +191,29 @@ eas submit --platform ios --latest
 ✅ Sin crashes al abrir  
 ✅ HomeScreen visible  
 ✅ Login/Registro funcionando  
-✅ Conexión a Supabase verificada  
+✅ Conexión a Supabase verificada
 
 ---
 
 # ❌ TROUBLESHOOTING
 
 ## Error: "supabaseUrl is undefined"
+
 **Solución:** Verificar app.json línea 98 tiene la URL correcta
 
 ## Error: "Cannot find native module"
-**Solución:** 
+
+**Solución:**
+
 ```bash
 npm install
 npm start -- --reset-cache
 ```
 
 ## Error: "Metro bundler failed"
+
 **Solución:**
+
 ```bash
 rm -rf node_modules .expo
 npm install
@@ -210,7 +221,9 @@ npm start -- --reset-cache --clear
 ```
 
 ## App crashea al abrirse
+
 **Solución:** Ver logs:
+
 ```bash
 npm start
 # Shake en Android/iOS → ver error rojo
@@ -257,11 +270,13 @@ eas submit --platform ios --latest
 Si hay problemas:
 
 1. Ver logs en local:
+
    ```bash
    npm start
    ```
 
 2. Ver build logs en cloud:
+
    ```bash
    eas build:list
    # Click en tu build
