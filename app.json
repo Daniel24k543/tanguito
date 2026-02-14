@@ -1,105 +1,102 @@
 {
-    "expo": {
-        "name": "Tanguito",
-        "slug": "tanguito-vjkqk4ybvri7j6ndegjyc",
-        "version": "1.0.0",
-        "owner": "marco24k",
-        "orientation": "portrait",
-        "icon": "./assets/icon.png",
-        "userInterfaceStyle": "light",
-        "scheme": "tanguito",
-        "splash": {
-            "image": "./assets/splash.png",
-            "resizeMode": "contain",
-            "backgroundColor": "#FF1493"
-        },
-        "ios": {
-            "supportsTabletMode": false,
-            "bundleIdentifier": "com.tanguito.app",
-            "requireFullScreen": true,
-            "infoPlist": {
-                "NSCameraUsageDescription": "Tanguito necesita acceso a tu cámara",
-                "NSMicrophoneUsageDescription": "Tanguito necesita el micrófono",
-                "NSLocationWhenInUseUsageDescription": "Tanguito usa tu ubicación",
-                "NSPhotoLibraryUsageDescription": "Sube fotos a tu perfil"
+  "expo": {
+    "name": "Tanguito",
+    "slug": "tanguito-vjkqk4ybvri7j6ndegjyc",
+    "version": "1.0.0",
+    "owner": "eve24k",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "tanguito",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FF1493"
+    },
+    "ios": {
+      "supportsTabletMode": false,
+      "bundleIdentifier": "com.tanguito.app",
+      "requireFullScreen": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Tanguito necesita acceso a tu cámara",
+        "NSMicrophoneUsageDescription": "Tanguito necesita el micrófono",
+        "NSLocationWhenInUseUsageDescription": "Tanguito usa tu ubicación",
+        "NSPhotoLibraryUsageDescription": "Sube fotos a tu perfil"
+      },
+      "entitlements": {
+        "aps-environment": "production"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#FF1493"
+      },
+      "package": "com.tanguito.app",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_COARSE_LOCATION"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "tanguito.app",
+              "pathPrefix": "/"
             },
-            "entitlements": {
-                "aps-environment": "production"
+            {
+              "scheme": "tanguito",
+              "pathPrefix": "/"
             }
-        },
-        "android": {
-            "adaptiveIcon": {
-                "foregroundImage": "./assets/adaptive-icon.png",
-                "backgroundColor": "#FF1493"
-            },
-            "package": "com.tanguito.app",
-            "permissions": [
-                "android.permission.CAMERA",
-                "android.permission.RECORD_AUDIO",
-                "android.permission.ACCESS_FINE_LOCATION",
-                "android.permission.INTERNET",
-                "android.permission.CAMERA",
-                "android.permission.RECORD_AUDIO",
-                "android.permission.ACCESS_COARSE_LOCATION",
-                "android.permission.ACCESS_FINE_LOCATION"
-            ],
-            "intentFilters": [
-                {
-                    "action": "VIEW",
-                    "autoVerify": true,
-                    "data": [
-                        {
-                            "scheme": "https",
-                            "host": "tanguito.app",
-                            "pathPrefix": "/"
-                        },
-                        {
-                            "scheme": "tanguito",
-                            "pathPrefix": "/"
-                        }
-                    ],
-                    "category": [
-                        "BROWSABLE",
-                        "DEFAULT"
-                    ]
-                }
-            ]
-        },
-        "web": {
-            "favicon": "./assets/favicon.png",
-            "bundler": "metro"
-        },
-        "plugins": [
-            [
-                "expo-camera",
-                {
-                    "cameraPermission": "Permitir a Tanguito usar tu cámara"
-                }
-            ],
-            [
-                "expo-location",
-                {
-                    "locationAlwaysAndWhenInUsePermission": "Permitir a Tanguito usar tu ubicación"
-                }
-            ],
-            [
-                "expo-image-picker",
-                {}
-            ]
-        ],
-        "extra": {
-            "eas": {
-                "projectId": "148ebbdc-bb06-4231-9e57-4e400a1bf986"
-            },
-            "supabaseUrl": "https://vaqekzmmxftyedvpxlhw.supabase.co",
-            "supabaseAnonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZhcWVrem1teGZ0eWVkdnB4bGh3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA3Mzg4NTcsImV4cCI6MjA4NjMxNDg1N30.ZiIBYeX5nTCzHB0cH4Tn58RB0NRNP2OFze8Y4sYfQnk",
-            "mercadoPagoPublicKey": "APP_USR-536facdf-3054-4ab5-8167-dbb07403fa60",
-            "webhookUrl": "https://vaqekzmmxftyedvpxlhw.supabase.co/functions/v1/mercadopago-webhook",
-            "deepLinkBase": "tanguito://"
-        },
-        "updates": {
-            "fallbackToCacheTimeout": 0
-        },
-        "runtimeVersion": "1.0.0"
-    }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Permitir a Tanguito usar tu cámara"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Permitir a Tanguito usar tu ubicación"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {}
+      ]
+    ],
+    "extra": {
+      "supabaseUrl": "https://vaqekzmmxftyedvpxlhw.supabase.co",
+      "supabaseAnonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZhcWVrem1teGZ0eWVkdnB4bGh3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA3Mzg4NTcsImV4cCI6MjA4NjMxNDg1N30.ZiIBYeX5nTCzHB0cH4Tn58RB0NRNP2OFze8Y4sYfQnk",
+      "mercadoPagoPublicKey": "APP_USR-536facdf-3054-4ab5-8167-dbb07403fa60",
+      "webhookUrl": "https://vaqekzmmxftyedvpxlhw.supabase.co/functions/v1/mercadopago-webhook",
+      "deepLinkBase": "tanguito://",
+      "eas": {
+        "projectId": "75ae4166-c5be-4eb3-a29f-ddc462b57930"
+      }
+    },
+    "updates": {
+      "fallbackToCacheTimeout": 0
+    },
+    "runtimeVersion": "1.0.0"
+  }
 }
