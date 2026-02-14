@@ -1,19 +1,20 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { NavigationContainer, LinkingOptions } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { ActivityIndicator, View } from 'react-native';
-import { Linking } from 'react-native';
+import { Linking, ActivityIndicator, View } from 'react-native';
+
+// Contexto
 import { useAuth } from '../context/AuthContext';
 
 // Pantallas
 import LoginScreen from '../screens/LoginScreen';
-import HomeScreen from '../screens/HomeScreen';
 import SubscriptionScreen from '../screens/SubscriptionScreen';
 import {
   PaymentSuccessScreen,
   PaymentFailureScreen,
   PaymentPendingScreen,
 } from '../screens/PaymentScreens';
+import HomeScreen from '../screens/HomeScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -21,6 +22,7 @@ const Stack = createNativeStackNavigator();
  * ════════════════════════════════════════════════════
  * CONFIGURACIÓN DE DEEP LINKING
  * ════════════════════════════════════════════════════
+ * Mapear URLs profundas a rutas de la app
  */
 const linking: LinkingOptions<any> = {
   prefixes: [
@@ -44,7 +46,7 @@ const linking: LinkingOptions<any> = {
 
 /**
  * ════════════════════════════════════════════════════
- * AUTH STACK - Cuando NOT logged in
+ * AUTH STACK - Solo Login
  * ════════════════════════════════════════════════════
  */
 function AuthStack() {
@@ -52,21 +54,18 @@ function AuthStack() {
     <Stack.Navigator
       screenOptions={{
         headerShown: false,
-        animationEnabled: true,
+        cardShadowEnabled: false,
+        gestureEnabled: false,
       }}
     >
-      <Stack.Screen
-        name="Login"
-        component={LoginScreen}
-        options={{ gestureEnabled: false }}
-      />
+      <Stack.Screen name="Login" component={LoginScreen} />
     </Stack.Navigator>
   );
 }
 
 /**
  * ════════════════════════════════════════════════════
- * APP STACK - Cuando logged in
+ * APP STACK - Pantallas autenticadas
  * ════════════════════════════════════════════════════
  */
 function AppStack() {
@@ -74,71 +73,75 @@ function AppStack() {
     <Stack.Navigator
       screenOptions={{
         headerShown: true,
-        animationEnabled: true,
-        headerTitleStyle: { fontWeight: 'bold' },
+        cardShadowEnabled: true,
+        gestureEnabled: true,
+        headerTitleStyle: {
+          fontWeight: 'bold',
+        },
         headerTintColor: '#FF1493',
       }}
     >
-      {/* HOME - Main Discovery Screen */}
+      {/* PANTALLA DE INICIO */}
       <Stack.Screen
         name="Home"
         component={HomeScreen}
         options={{
           title: 'Tanguito',
-          headerStatusBarHeight: 0,
         }}
       />
 
-      {/* SUSCRIPCIÓN */}
+      {/* PANTALLA DE SUSCRIPCIÓN */}
       <Stack.Screen
         name="SubscriptionScreen"
         component={SubscriptionScreen}
         options={{
-          title: '👑 Premium',
+          title: 'Premium',
           headerBackTitle: 'Atrás',
         }}
       />
 
-      {/* SUSCRIPCIÓN CON DESCUENTO */}
+      {/* PANTALLA DE SUSCRIPCIÓN CON DESCUENTO */}
       <Stack.Screen
         name="SubscriptionWithDiscount"
         component={SubscriptionScreen}
         options={{
-          title: '🎉 Oferta Especial',
+          title: 'Oferta Especial',
           headerBackTitle: 'Atrás',
         }}
       />
 
-      {/* PAGO EXITOSO */}
+      {/* PANTALLA DE ÉXITO DE PAGO */}
       <Stack.Screen
         name="PaymentSuccess"
         component={PaymentSuccessScreen}
         options={{
-          title: '✅ ¡Éxito!',
+          title: '¡Éxito!',
+          headerBackTitle: '',
           headerLeft: () => null,
           gestureEnabled: false,
         }}
       />
 
-      {/* PAGO FALLIDO */}
+      {/* PANTALLA DE FALLO DE PAGO */}
       <Stack.Screen
         name="PaymentFailure"
         component={PaymentFailureScreen}
         options={{
-          title: '❌ Pago Rechazado',
-          headerLeft: () => null,
+          title: 'Pago Rechazado',
+          headerBackTitle: '',
           gestureEnabled: false,
         }}
       />
 
-      {/* PAGO PENDIENTE */}
+      {/* PANTALLA DE PAGO PENDIENTE */}
       <Stack.Screen
         name="PaymentPending"
         component={PaymentPendingScreen}
         options={{
-          title: '⏳ Procesando...',
-          headerLeft: () => null,
+          title: 'Procesando...',
+          headerBackTitle: '',
           gestureEnabled: false,
+          headerLeft: () => null,
         }}
       />
     </Stack.Navigator>
@@ -147,34 +150,81 @@ function AppStack() {
 
 /**
  * ════════════════════════════════════════════════════
- * ROOT NAVIGATOR - Main Navigation Logic
+ * NAVEGADOR RAÍZ CON LÓGICA CONDICIONAL
  * ════════════════════════════════════════════════════
+ * Si user existe → AppStack, Si no → AuthStack
  */
-function RootNavigator() {
+export function NavigationStack() {
   const { user, loading } = useAuth();
+  const navigationRef = React.useRef(null);
 
   if (loading) {
     return (
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#0a0a0a' }}>
+      <View
+        style={{
+          flex: 1,
+          justifyContent: 'center',
+          alignItems: 'center',
+          backgroundColor: '#1a1a2e',
+        }}
+      >
         <ActivityIndicator size="large" color="#FF1493" />
       </View>
     );
   }
 
-  return user ? <AppStack /> : <AuthStack />;
+  return (
+    <NavigationContainer ref={navigationRef} linking={linking} fallback={null}>
+      {user ? <AppStack /> : <AuthStack />}
+    </NavigationContainer>
+  );
 }
+
+export default NavigationStack;
 
 /**
  * ════════════════════════════════════════════════════
- * NAVIGATION CONTAINER - Main App Navigation
+ * HOOK PARA MANEJAR DEEP LINKS EN TIEMPO DE EJECUCIÓN
  * ════════════════════════════════════════════════════
+ * Se ejecuta cuando la app ya está abierta y recibe un link
  */
-export default function NavigationContainer_() {
-  const navigationRef = React.useRef(null);
+export function useDeepLinkHandler(navigation: any) {
+  React.useEffect(() => {
+    const subscription = Linking.addEventListener('url', handleDeepLink);
 
-  return (
-    <NavigationContainer ref={navigationRef} linking={linking} fallback={null}>
-      <RootNavigator />
-    </NavigationContainer>
-  );
+    Linking.getInitialURL().then((url) => {
+      if (url != null) {
+        handleDeepLinkUrl(url);
+      }
+    });
+
+    return () => {
+      subscription.remove();
+    };
+
+    function handleDeepLink({ url }: { url: string }) {
+      handleDeepLinkUrl(url);
+    }
+
+    function handleDeepLinkUrl(url: string) {
+      console.log('[Deep Link] URL recibida:', url);
+
+      const parsed = url.replace(/.*?:\/\//g, '');
+      const path = parsed.split('/')[0];
+
+      if (path === 'payment-success') {
+        console.log('[Deep Link] Navegando a PaymentSuccess');
+        navigation.navigate('PaymentSuccess');
+      } else if (path === 'payment-failure') {
+        console.log('[Deep Link] Navegando a PaymentFailure');
+        navigation.navigate('PaymentFailure');
+      } else if (path === 'payment-pending') {
+        console.log('[Deep Link] Navegando a PaymentPending');
+        navigation.navigate('PaymentPending');
+      } else if (path === 'subscription') {
+        console.log('[Deep Link] Navegando a SubscriptionScreen');
+        navigation.navigate('SubscriptionScreen');
+      }
+    }
+  }, [navigation]);
 }

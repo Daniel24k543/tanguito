@@ -3,10 +3,7 @@
         "name": "Tanguito",
         "slug": "tanguito-vjkqk4ybvri7j6ndegjyc",
         "version": "1.0.0",
-        "owner": "eve24k",
-        "cli": {
-            "appVersionSource": "local"
-        },
+        "owner": "marco24k",
         "orientation": "portrait",
         "icon": "./assets/icon.png",
         "userInterfaceStyle": "light",
@@ -101,8 +98,7 @@
             "deepLinkBase": "tanguito://"
         },
         "updates": {
-            "fallbackToCacheTimeout": 0,
-            "url": "https://u.expo.dev/148ebbdc-bb06-4231-9e57-4e400a1bf986"
+            "fallbackToCacheTimeout": 0
         },
         "runtimeVersion": "1.0.0"
     }
