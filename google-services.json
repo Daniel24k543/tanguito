@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "276193988776",
+    "firebase_url": "https://tabbup-148b1-default-rtdb.firebaseio.com",
+    "project_id": "tabbup-148b1",
+    "storage_bucket": "tabbup-148b1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:276193988776:android:f2a75d3d02e6493521f29d",
+        "android_client_info": {
+          "package_name": "com.tanguito.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "276193988776-hk0vp3dl4u5baa8dklpt8e46k9c68as0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD_Mb5fxtp2PdK9xVvENUghzjoSlZ1WovU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "276193988776-hk0vp3dl4u5baa8dklpt8e46k9c68as0.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
