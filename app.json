@@ -50,12 +50,6 @@
     },
     "plugins": [
       [
-        "expo-camera",
-        {
-          "cameraPermission": "Permitir a Tanguito usar tu cámara"
-        }
-      ],
-      [
         "expo-location",
         {
           "locationAlwaysAndWhenInUsePermission": "Permitir a Tanguito usar tu ubicación"
