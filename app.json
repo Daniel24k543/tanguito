@@ -25,8 +25,8 @@
             }
         },
         "android": {
-            "adaptiveIcon": {
-             permissions": [
+            "package": "com.tanguito.app",
+            "permissions": [
                 "android.permission.CAMERA",
                 "android.permission.RECORD_AUDIO",
                 "android.permission.ACCESS_FINE_LOCATION",
