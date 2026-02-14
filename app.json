@@ -5,37 +5,19 @@
     "version": "1.0.0",
     "owner": "eve24k",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "scheme": "tanguito",
-    "splash": {
-      "image": "./assets/splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#FF1493"
-    },
     "ios": {
-      "supportsTabletMode": false,
       "bundleIdentifier": "com.tanguito.app",
       "requireFullScreen": true,
       "infoPlist": {
-        "NSCameraUsageDescription": "Tanguito necesita acceso a tu cámara",
-        "NSMicrophoneUsageDescription": "Tanguito necesita el micrófono",
         "NSLocationWhenInUseUsageDescription": "Tanguito usa tu ubicación",
         "NSPhotoLibraryUsageDescription": "Sube fotos a tu perfil"
-      },
-      "entitlements": {
-        "aps-environment": "production"
       }
     },
     "android": {
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#FF1493"
-      },
       "package": "com.tanguito.app",
       "permissions": [
-        "android.permission.CAMERA",
-        "android.permission.RECORD_AUDIO",
         "android.permission.ACCESS_FINE_LOCATION",
         "android.permission.INTERNET",
         "android.permission.ACCESS_COARSE_LOCATION"
