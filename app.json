@@ -5,17 +5,14 @@
         "version": "1.0.0",
         "owner": "marco24k",
         "orientation": "portrait",
-        "icon": "./assets/icon.png",
         "userInterfaceStyle": "light",
         "scheme": "tanguito",
         "splash": {
-            "image": "./assets/splash.png",
             "resizeMode": "contain",
             "backgroundColor": "#FF1493"
         },
         "ios": {
             "supportsTabletMode": false,
-            "bundleIdentifier": "com.tanguito.app",
             "requireFullScreen": true,
             "infoPlist": {
                 "NSCameraUsageDescription": "Tanguito necesita acceso a tu cámara",
@@ -29,11 +26,7 @@
         },
         "android": {
             "adaptiveIcon": {
-                "foregroundImage": "./assets/adaptive-icon.png",
-                "backgroundColor": "#FF1493"
-            },
-            "package": "com.tanguito.app",
-            "permissions": [
+             permissions": [
                 "android.permission.CAMERA",
                 "android.permission.RECORD_AUDIO",
                 "android.permission.ACCESS_FINE_LOCATION",
@@ -70,8 +63,7 @@
             "bundler": "metro"
         },
         "plugins": [
-            [
-                "expo-camera",
+            [   "expo-camera",
                 {
                     "cameraPermission": "Permitir a Tanguito usar tu cámara"
                 }
