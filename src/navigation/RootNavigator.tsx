@@ -54,7 +54,6 @@ function AuthStack() {
     <Stack.Navigator
       screenOptions={{
         headerShown: false,
-        cardShadowEnabled: false,
         gestureEnabled: false,
       }}
     >
@@ -73,7 +72,6 @@ function AppStack() {
     <Stack.Navigator
       screenOptions={{
         headerShown: true,
-        cardShadowEnabled: true,
         gestureEnabled: true,
         headerTitleStyle: {
           fontWeight: 'bold',
