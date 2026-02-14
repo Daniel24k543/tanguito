@@ -3,16 +3,22 @@
         "name": "Tanguito",
         "slug": "tanguito-vjkqk4ybvri7j6ndegjyc",
         "version": "1.0.0",
-        "owner": "marco24k",
+        "owner": "eve24k",
+        "cli": {
+            "appVersionSource": "local"
+        },
         "orientation": "portrait",
+        "icon": "./assets/icon.png",
         "userInterfaceStyle": "light",
         "scheme": "tanguito",
         "splash": {
+            "image": "./assets/splash.png",
             "resizeMode": "contain",
             "backgroundColor": "#FF1493"
         },
         "ios": {
             "supportsTabletMode": false,
+            "bundleIdentifier": "com.tanguito.app",
             "requireFullScreen": true,
             "infoPlist": {
                 "NSCameraUsageDescription": "Tanguito necesita acceso a tu cámara",
@@ -25,6 +31,10 @@
             }
         },
         "android": {
+            "adaptiveIcon": {
+                "foregroundImage": "./assets/adaptive-icon.png",
+                "backgroundColor": "#FF1493"
+            },
             "package": "com.tanguito.app",
             "permissions": [
                 "android.permission.CAMERA",
@@ -63,7 +73,8 @@
             "bundler": "metro"
         },
         "plugins": [
-            [   "expo-camera",
+            [
+                "expo-camera",
                 {
                     "cameraPermission": "Permitir a Tanguito usar tu cámara"
                 }
